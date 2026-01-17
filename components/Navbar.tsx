@@ -421,29 +421,50 @@ const Navbar: React.FC = () => {
 
             {/* Language Switcher */}
             <div className="ml-8 flex items-center">
-              <button 
-                onClick={() => setLanguage(language === 'id' ? 'en' : 'id')}
-                className="flex items-center space-x-2 font-mono text-sm text-gray-400 hover:text-white transition-colors border border-white/10 px-3 py-1 rounded hover:border-accent-cyan/50 hover:shadow-[0_0_10px_rgba(192,132,252,0.3)]"
-              >
-                <Globe size={14} />
-                <span>
-                  <span className={language === 'id' ? 'text-accent-cyan font-bold' : ''}>IN</span>
-                  <span className="mx-1 text-gray-600">/</span>
-                  <span className={language === 'en' ? 'text-accent-cyan font-bold' : ''}>EN</span>
-                </span>
-              </button>
+              <div className="flex items-center space-x-1 font-mono text-sm border border-white/10 rounded hover:border-accent-cyan/50 hover:shadow-[0_0_10px_rgba(192,132,252,0.3)] transition-all">
+                <Globe size={14} className="text-gray-400 ml-2" />
+                <button 
+                  onClick={() => setLanguage('id')}
+                  className={`px-2 py-1 transition-colors ${language === 'id' ? 'text-accent-cyan font-bold' : 'text-gray-400 hover:text-white'}`}
+                >
+                  ID
+                </button>
+                <span className="text-gray-600">|</span>
+                <button 
+                  onClick={() => setLanguage('en')}
+                  className={`px-2 py-1 transition-colors ${language === 'en' ? 'text-accent-cyan font-bold' : 'text-gray-400 hover:text-white'}`}
+                >
+                  EN
+                </button>
+                <span className="text-gray-600">|</span>
+                <button 
+                  onClick={() => setLanguage('ja')}
+                  className={`px-2 py-1 pr-3 transition-colors ${language === 'ja' ? 'text-accent-cyan font-bold' : 'text-gray-400 hover:text-white'}`}
+                >
+                  JP
+                </button>
+              </div>
             </div>
           </div>
           
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-4">
-             <button 
-                onClick={() => setLanguage(language === 'id' ? 'en' : 'id')}
-                className="font-mono text-sm text-gray-400"
-              >
-                <span className={language === 'id' ? 'text-accent-cyan font-bold' : ''}>IN</span>/
-                <span className={language === 'en' ? 'text-accent-cyan font-bold' : ''}>EN</span>
-              </button>
+          <div className="md:hidden flex items-center gap-2">
+             <div className="flex items-center font-mono text-sm">
+               <button 
+                  onClick={() => setLanguage('id')}
+                  className={`px-1 ${language === 'id' ? 'text-accent-cyan font-bold' : 'text-gray-400'}`}
+                >ID</button>
+                <span className="text-gray-600">/</span>
+                <button 
+                  onClick={() => setLanguage('en')}
+                  className={`px-1 ${language === 'en' ? 'text-accent-cyan font-bold' : 'text-gray-400'}`}
+                >EN</button>
+                <span className="text-gray-600">/</span>
+                <button 
+                  onClick={() => setLanguage('ja')}
+                  className={`px-1 ${language === 'ja' ? 'text-accent-cyan font-bold' : 'text-gray-400'}`}
+                >JP</button>
+             </div>
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => setIsOpen(!isOpen)}

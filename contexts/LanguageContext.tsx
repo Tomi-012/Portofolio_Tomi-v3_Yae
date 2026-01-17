@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
-type Language = 'id' | 'en';
+type Language = 'id' | 'en' | 'ja';
 
 interface LanguageContextType {
   language: Language;
@@ -8,7 +8,7 @@ interface LanguageContextType {
   t: (key: string) => string;
 }
 
-const translations = {
+const translations: Record<Language, Record<string, string>> = {
   id: {
     // Navbar
     'nav.about': 'Tentang',
@@ -152,8 +152,81 @@ const translations = {
     'blog.noResults': 'No articles found.',
 
     // Footer
-    'footer.made': 'Designed & Built by IT Professional',
+    'footer.made': 'Designed & Built by Mas Tomi',
     'footer.copyright': 'All Rights Reserved.',
+  },
+  ja: {
+    // Navbar
+    'nav.about': '自己紹介',
+    'nav.skills': 'スキル',
+    'nav.projects': 'プロジェクト',
+    'nav.blog': 'ブログ',
+    'nav.contact': 'お問い合わせ',
+    'nav.scanning': 'スキャン中...',
+    'nav.fixing': '検出！修正中...',
+
+    // Hero
+    'hero.role': 'フルスタック開発者',
+    'hero.title.1': 'デジタルの',
+    'hero.title.2': '未来を創る',
+    'hero.desc': 'パフォーマンス、美学、クリーンなコードに焦点を当てた魅力的なウェブ体験を設計・開発しています。',
+    'hero.cta.projects': '作品を見る',
+    'hero.cta.cv': '履歴書をダウンロード',
+
+    // About
+    'about.title': '自己紹介',
+    'about.p1': 'こんにちは！インターネット上で動くものを作ることに情熱を持つソフトウェアエンジニアです。',
+    'about.p2': '現在の主な焦点は、アクセシブルでインクルーシブなデジタル製品を構築することです。',
+    'about.tech': '最近取り組んでいる技術をいくつかご紹介します：',
+
+    // Skills
+    'skills.title': '技術スキル',
+    'skills.frontend.title': 'フロントエンド開発',
+    'skills.frontend.desc': 'モダンな技術を使用してレスポンシブでインタラクティブなインターフェースを作成。',
+    'skills.backend.title': 'バックエンド & API',
+    'skills.backend.desc': '安全でスケーラブルなサーバーインフラを構築。',
+    'skills.devops.title': 'DevOps & ツール',
+    'skills.devops.desc': '自動デプロイメントとクラウド管理。',
+
+    // Projects
+    'projects.title': '注目プロジェクト',
+    'projects.viewDetail': '詳細を見る',
+    'projects.loadMore': 'もっと見る',
+    'projects.loading': '読み込み中...',
+    'projects.viewArchive': 'GitHubで全アーカイブを見る',
+    'projects.modal.tech': '使用技術',
+    'projects.modal.solo': '個人プロジェクト',
+
+    // Contact
+    'contact.next': '次のステップは？',
+    'contact.title': 'お問い合わせ',
+    'contact.desc': '新しい機会を探しています。ご質問やご挨拶など、お気軽にご連絡ください！',
+    'contact.info': '連絡先情報',
+    'contact.form.name': 'お名前',
+    'contact.form.email': 'メールアドレス',
+    'contact.form.message': 'メッセージ...',
+    'contact.btn.send': '送信する',
+    'contact.btn.sending': '送信中...',
+    'contact.btn.sent': '送信完了！',
+    'contact.emailDirect': '直接メールを送る',
+
+    // Blog
+    'blog.title': 'ブログ & 記事',
+    'blog.subtitle': 'DEV.toコミュニティからの最新記事',
+    'blog.loading': '記事を読み込み中...',
+    'blog.retry': '再試行',
+    'blog.loadMore': 'もっと見る',
+    'blog.viewMore': 'DEV.toでもっと見る',
+    'blog.viewAll': '全ての記事を見る',
+    'blog.backHome': 'ホームに戻る',
+    'blog.pageTitle': 'ブログ & 記事',
+    'blog.pageSubtitle': 'プログラミング、テクノロジー、ソフトウェア開発に関するDEV.toコミュニティからの最新記事集。',
+    'blog.searchPlaceholder': '記事を検索...',
+    'blog.noResults': '記事が見つかりませんでした。',
+
+    // Footer
+    'footer.made': 'Mas Tomiによる設計・開発',
+    'footer.copyright': '全著作権所有。',
   }
 };
 
@@ -163,7 +236,6 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   const [language, setLanguage] = useState<Language>('id');
 
   const t = (key: string): string => {
-    // @ts-ignore
     return translations[language][key] || key;
   };
 

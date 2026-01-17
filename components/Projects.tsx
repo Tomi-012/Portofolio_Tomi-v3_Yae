@@ -186,14 +186,23 @@ const Projects: React.FC = () => {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
+  // Helper function untuk mendapatkan deskripsi berdasarkan bahasa
+  const getDescription = (id: string, en: string, ja: string) => {
+    if (language === 'id') return id;
+    if (language === 'ja') return ja;
+    return en;
+  };
+
   // Data Proyek didefinisikan di dalam komponen untuk merespons perubahan bahasa
   const allProjects = [
     {
       id: 1,
       title: "Personal Website",
-      description: language === 'id'
-        ? "Website pribadi saya, saya membuat website ini untuk menampilkan profil, skill dan project saya. Serta tempat saya untuk mencoba teknologi baru."
-        : "My personal website, I created this website to display my profile, skills and projects. As well as my place to try new technology.",
+      description: getDescription(
+        "Website pribadi saya, saya membuat website ini untuk menampilkan profil, skill dan project saya. Serta tempat saya untuk mencoba teknologi baru.",
+        "My personal website, I created this website to display my profile, skills and projects. As well as my place to try new technology.",
+        "私の個人ウェブサイトです。プロフィール、スキル、プロジェクトを紹介するために作成しました。新しい技術を試す場所でもあります。"
+      ),
       tech: ["VueJS", "HTML", "CSS", "JavaScript"],
       link: "https://portfolio-tomi.vercel.app/",
       github: "https://github.com/Tomi-012",
@@ -202,9 +211,11 @@ const Projects: React.FC = () => {
     {
       id: 2,
       title: "Website Portofolio V2",
-      description: language === 'id'
-        ? "Website pribadi saya, saya membuat website ini untuk menampilkan profil, skill dan project saya. Serta tempat saya untuk mencoba teknologi baru."
-        : "My personal website, I created this website to display my profile, skills and projects. As well as my place to try new technology.",
+      description: getDescription(
+        "Website pribadi saya, saya membuat website ini untuk menampilkan profil, skill dan project saya. Serta tempat saya untuk mencoba teknologi baru.",
+        "My personal website, I created this website to display my profile, skills and projects. As well as my place to try new technology.",
+        "私の個人ウェブサイトです。プロフィール、スキル、プロジェクトを紹介するために作成しました。新しい技術を試す場所でもあります。"
+      ),
       tech: ["React", "Vite", "Tailwind CSS"],
       link: "https://portofolio-tomi-v2.vercel.app/",
       github: "https://github.com/Tomi-012",
@@ -213,9 +224,11 @@ const Projects: React.FC = () => {
     {
       id: 3,
       title: "Website Portofolio V3",
-      description: language === 'id'
-        ? "Versi terbaru dari website portofolio pribadi saya dengan desain modern dan pengalaman pengguna yang lebih baik."
-        : "Latest version of my personal portfolio website with modern design and enhanced user experience.",
+      description: getDescription(
+        "Versi terbaru dari website portofolio pribadi saya dengan desain modern dan pengalaman pengguna yang lebih baik.",
+        "Latest version of my personal portfolio website with modern design and enhanced user experience.",
+        "モダンなデザインと向上したユーザー体験を備えた、私の個人ポートフォリオウェブサイトの最新バージョンです。"
+      ),
       tech: ["React", "Vite", "Tailwind CSS", "TypeScript"],
       link: "https://portofolio-tomi-v3-ei.vercel.app",
       github: "https://github.com/Tomi-012",
@@ -224,9 +237,11 @@ const Projects: React.FC = () => {
     {
       id: 4,
       title: "Website List Joki",
-      description: language === 'id'
-        ? "Website ini dibuat untuk menawarkan layanan perawatan akun game: login harian, leveling, dan event mingguan. Aman, cepat, dan terpercaya."
-        : "This website is created to offer game account maintenance services: daily login, leveling, and weekly events. Safe, fast, and reliable.",
+      description: getDescription(
+        "Website ini dibuat untuk menawarkan layanan perawatan akun game: login harian, leveling, dan event mingguan. Aman, cepat, dan terpercaya.",
+        "This website is created to offer game account maintenance services: daily login, leveling, and weekly events. Safe, fast, and reliable.",
+        "ゲームアカウント管理サービスを提供するウェブサイトです：デイリーログイン、レベリング、週間イベント。安全、迅速、信頼性があります。"
+      ),
       tech: ["Genshin Impact", "Honkai Star Rail"],
       link: "https://list-joki.vercel.app/",
       github: "https://github.com/Tomi-012",
@@ -235,9 +250,11 @@ const Projects: React.FC = () => {
     {
       id: 5,
       title: "Website Shiraori Joki V2",
-      description: language === 'id'
-        ? "Versi kedua dari website Shiraori Joki dengan desain dan fitur yang ditingkatkan untuk layanan akun game."
-        : "Second version of Shiraori Joki website with improved design and features for game account services.",
+      description: getDescription(
+        "Versi kedua dari website Shiraori Joki dengan desain dan fitur yang ditingkatkan untuk layanan akun game.",
+        "Second version of Shiraori Joki website with improved design and features for game account services.",
+        "ゲームアカウントサービス向けに改良されたデザインと機能を備えたShiraori Jokiウェブサイトの第2版です。"
+      ),
       tech: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
       link: "https://web-shiraori-joki-v2.vercel.app/",
       github: "https://github.com/Tomi-012",
@@ -246,9 +263,11 @@ const Projects: React.FC = () => {
     {
       id: 6,
       title: "Project PKM",
-      description: language === 'id'
-        ? "Website project PKM (Program Kreativitas Mahasiswa) yang menampilkan kreativitas dan inovasi mahasiswa."
-        : "PKM (Program Kreativitas Mahasiswa) project website showcasing student creativity and innovation.",
+      description: getDescription(
+        "Website project PKM (Program Kreativitas Mahasiswa) yang menampilkan kreativitas dan inovasi mahasiswa.",
+        "PKM (Program Kreativitas Mahasiswa) project website showcasing student creativity and innovation.",
+        "学生の創造性とイノベーションを紹介するPKM（学生創造性プログラム）プロジェクトウェブサイトです。"
+      ),
       tech: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
       link: "https://project-pkm.vercel.app/",
       github: "https://github.com/Tomi-012",
@@ -257,9 +276,11 @@ const Projects: React.FC = () => {
     {
       id: 7,
       title: "Dashboard E-Commerce",
-      description: language === 'id'
-        ? "Dashboard e-commerce untuk mengelola produk segar dengan fitur lengkap untuk inventaris, penjualan, dan pelaporan."
-        : "E-commerce dashboard for managing fresh products with complete features for inventory, sales, and reporting.",
+      description: getDescription(
+        "Dashboard e-commerce untuk mengelola produk segar dengan fitur lengkap untuk inventaris, penjualan, dan pelaporan.",
+        "E-commerce dashboard for managing fresh products with complete features for inventory, sales, and reporting.",
+        "在庫、販売、レポート機能を完備した生鮮食品管理用Eコマースダッシュボードです。"
+      ),
       tech: ["React", "Next.JS", "TypeScript", "Tailwind CSS"],
       link: "https://sumber-segar.com",
       github: "https://github.com/Tomi-012",
@@ -268,9 +289,11 @@ const Projects: React.FC = () => {
     {
       id: 8,
       title: "Lumichan AI",
-      description: language === 'id'
-        ? "Aplikasi chatbot bertenaga AI dengan kemampuan percakapan cerdas dan antarmuka pengguna modern."
-        : "AI-powered chatbot application with intelligent conversation capabilities and modern user interface.",
+      description: getDescription(
+        "Aplikasi chatbot bertenaga AI dengan kemampuan percakapan cerdas dan antarmuka pengguna modern.",
+        "AI-powered chatbot application with intelligent conversation capabilities and modern user interface.",
+        "インテリジェントな会話機能とモダンなユーザーインターフェースを備えたAI搭載チャットボットアプリケーションです。"
+      ),
       tech: ["React", "Next.js", "Tailwind CSS", "JavaScript", "Emotion", "AI API"],
       link: "https://lumichan-ai.masrori.my.id/",
       github: "https://github.com/Tomi-012",
@@ -279,9 +302,11 @@ const Projects: React.FC = () => {
     {
       id: 9,
       title: "Perpustakaan Digital",
-      description: language === 'id'
-        ? "Sistem manajemen perpustakaan digital untuk mengorganisir dan mengelola koleksi buku dengan antarmuka modern."
-        : "Digital library management system for organizing and managing book collections with modern interface.",
+      description: getDescription(
+        "Sistem manajemen perpustakaan digital untuk mengorganisir dan mengelola koleksi buku dengan antarmuka modern.",
+        "Digital library management system for organizing and managing book collections with modern interface.",
+        "モダンなインターフェースで書籍コレクションを整理・管理するデジタル図書館管理システムです。"
+      ),
       tech: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
       link: "https://perpus.masrori.my.id/",
       github: "https://github.com/Tomi-012",
@@ -290,9 +315,11 @@ const Projects: React.FC = () => {
     {
       id: 10,
       title: "Traffic RNN",
-      description: language === 'id'
-        ? "Aplikasi prediksi lalu lintas menggunakan Recurrent Neural Network (RNN) untuk analisis lalu lintas cerdas."
-        : "Traffic prediction application using Recurrent Neural Network (RNN) for intelligent traffic analysis.",
+      description: getDescription(
+        "Aplikasi prediksi lalu lintas menggunakan Recurrent Neural Network (RNN) untuk analisis lalu lintas cerdas.",
+        "Traffic prediction application using Recurrent Neural Network (RNN) for intelligent traffic analysis.",
+        "インテリジェントな交通分析のためのリカレントニューラルネットワーク（RNN）を使用した交通予測アプリケーションです。"
+      ),
       tech: ["Python", "TensorFlow", "RNN", "React", "Vite", "Tailwind CSS"],
       link: "https://traffic-rnn.vercel.app/",
       github: "https://github.com/Tomi-012",
@@ -301,9 +328,11 @@ const Projects: React.FC = () => {
     {
       id: 11,
       title: "SawitMart",
-      description: language === 'id'
-        ? "Aplikasi web yang dikembangkan menggunakan Angular dan Golang dengan SawitDB."
-        : "Web application developed using Angular and Golang with SawitDB.",
+      description: getDescription(
+        "Aplikasi web yang dikembangkan menggunakan Angular dan Golang dengan SawitDB.",
+        "Web application developed using Angular and Golang with SawitDB.",
+        "AngularとGolang、SawitDBを使用して開発されたウェブアプリケーションです。"
+      ),
       tech: ["Angular", "HTML", "Golang", "SawitDB", "TypeScript", "Tailwind CSS"],
       link: "https://sawitmart.masrori.my.id/",
       github: "https://github.com/Tomi-012",
@@ -312,9 +341,11 @@ const Projects: React.FC = () => {
     {
       id: 12,
       title: "Website PT.Cipta Hospital",
-      description: language === 'id'
-        ? "Saya membuat website ini untuk mempromosikan PT. Cipta Hospital, dalam hal layanan, dll. dan ini untuk menyelesaikan project tugas kuliah."
-        : "I created this website to promote PT. Cipta Hospital, in terms of services, etc. and this is to complete a project for a college assignment.",
+      description: getDescription(
+        "Saya membuat website ini untuk mempromosikan PT. Cipta Hospital, dalam hal layanan, dll. dan ini untuk menyelesaikan project tugas kuliah.",
+        "I created this website to promote PT. Cipta Hospital, in terms of services, etc. and this is to complete a project for a college assignment.",
+        "PT. Cipta Hospitalのサービスなどを宣伝するために作成したウェブサイトです。大学の課題プロジェクトとして完成させました。"
+      ),
       tech: ["HTML", "CSS", "JavaScript", "Bootstrap"],
       link: "https://web-rs-pt-cipta-hospital.vercel.app/",
       github: "https://github.com/Tomi-012",
@@ -323,9 +354,11 @@ const Projects: React.FC = () => {
     {
       id: 13,
       title: "Login Register",
-      description: language === 'id'
-        ? "Implementasi antarmuka Login & Register yang responsif."
-        : "A responsive Login & Register interface implementation.",
+      description: getDescription(
+        "Implementasi antarmuka Login & Register yang responsif.",
+        "A responsive Login & Register interface implementation.",
+        "レスポンシブなログイン＆登録インターフェースの実装です。"
+      ),
       tech: ["HTML", "JavaScript", "PHP", "Tailwind CSS"],
       link: "https://login-register-seven-gules.vercel.app/",
       github: "https://github.com/Tomi-012",
