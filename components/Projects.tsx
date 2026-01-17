@@ -228,7 +228,7 @@ const Projects: React.FC = () => {
         ? "Website ini dibuat untuk menawarkan layanan perawatan akun game: login harian, leveling, dan event mingguan. Aman, cepat, dan terpercaya."
         : "This website is created to offer game account maintenance services: daily login, leveling, and weekly events. Safe, fast, and reliable.",
       tech: ["Genshin Impact", "Honkai Star Rail"],
-      link: "https://joki.masrori.my.id/",
+      link: "https://list-joki.vercel.app/",
       github: "https://github.com/Tomi-012",
       image: "https://masrori.my.id/fto_tmi/List_Joki.png"
     },
