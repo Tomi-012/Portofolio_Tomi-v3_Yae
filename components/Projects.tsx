@@ -1,0 +1,420 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ExternalLink, Github, Folder, Loader2, PlusCircle, X, Calendar, User } from 'lucide-react';
+import { Project } from '../types';
+import { useLanguage } from '../contexts/LanguageContext';
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0 }
+};
+
+interface ProjectCardProps {
+  project: Project;
+  onClick: (project: Project) => void;
+  viewDetailText: string;
+}
+
+const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, viewDetailText }) => {
+  return (
+    <motion.div
+      layoutId={`project-card-${project.id}`}
+      variants={itemVariants}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true }}
+      onClick={() => onClick(project)}
+      className="group relative bg-dark-800 rounded-xl overflow-hidden border border-white/10 hover:border-accent-cyan/50 transition-all duration-300 flex flex-col h-full cursor-pointer shadow-lg hover:shadow-[0_0_20px_rgba(0,240,255,0.1)]"
+    >
+      <div className="relative h-48 overflow-hidden">
+        {/* Image and Overlay */}
+        <div className="absolute inset-0 bg-accent-cyan/20 mix-blend-multiply group-hover:bg-transparent transition-all z-10 duration-500" />
+        <motion.img
+          layoutId={`project-image-${project.id}`}
+          src={project.image}
+          alt={project.title}
+          className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out grayscale group-hover:grayscale-0"
+        />
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-black/40 backdrop-blur-[2px]">
+          <span className="bg-black/70 text-white px-4 py-2 rounded-full text-sm font-mono border border-accent-cyan backdrop-blur-sm transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+            {viewDetailText}
+          </span>
+        </div>
+      </div>
+
+      <div className="p-6 flex flex-col flex-grow relative z-30 bg-dark-800">
+        <div className="flex justify-between items-start mb-4">
+          <div className="text-accent-cyan">
+            <Folder size={24} />
+          </div>
+          <div className="flex space-x-4 relative z-40">
+            <a
+              href={project.github}
+              onClick={(e) => { e.stopPropagation(); }}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-accent-cyan hover:scale-110 transition-all p-1"
+            >
+              <Github size={20} />
+            </a>
+            <a
+              href={project.link}
+              onClick={(e) => { e.stopPropagation(); }}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-accent-cyan hover:scale-110 transition-all p-1"
+            >
+              <ExternalLink size={20} />
+            </a>
+          </div>
+        </div>
+
+        <motion.h3 layoutId={`project-title-${project.id}`} className="text-xl font-bold text-white mb-2 group-hover:text-accent-cyan transition-colors">{project.title}</motion.h3>
+        <p className="text-gray-400 text-sm mb-4 line-clamp-3 flex-grow">
+          {project.description}
+        </p>
+
+        <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-white/5">
+          {project.tech.slice(0, 3).map((t) => (
+            <span key={t} className="text-xs font-mono text-accent-cyan bg-accent-cyan/10 px-2 py-1 rounded">
+              {t}
+            </span>
+          ))}
+          {project.tech.length > 3 && (
+            <span className="text-xs font-mono text-gray-500 px-2 py-1">+{project.tech.length - 3}</span>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+const ProjectModal: React.FC<{ project: Project; onClose: () => void }> = ({ project, onClose }) => {
+  const { t } = useLanguage();
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <motion.div
+        layoutId={`project-card-${project.id}`}
+        className="bg-dark-900 border border-white/10 w-full max-w-3xl rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.8)] relative flex flex-col max-h-[90vh]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <motion.button
+          whileHover={{ scale: 1.1, rotate: 90 }}
+          whileTap={{ scale: 0.9 }}
+          onClick={onClose}
+          className="absolute top-4 right-4 z-10 p-2 bg-black/50 hover:bg-red-500/20 text-white hover:text-red-500 rounded-full transition-colors border border-white/10 backdrop-blur-md"
+        >
+          <X size={20} />
+        </motion.button>
+
+        <div className="h-64 sm:h-80 w-full relative flex-shrink-0 group">
+          <motion.img
+            layoutId={`project-image-${project.id}`}
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-transparent"></div>
+          <div className="absolute bottom-6 left-6 right-6">
+            <motion.h2 layoutId={`project-title-${project.id}`} className="text-3xl md:text-4xl font-bold text-white mb-2">{project.title}</motion.h2>
+            <div className="flex space-x-4 text-sm font-mono text-accent-cyan">
+              <span className="flex items-center"><Calendar size={14} className="mr-1" /> 2023</span>
+              <span className="flex items-center"><User size={14} className="mr-1" /> {t('projects.modal.solo')}</span>
+            </div>
+          </div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2 }}
+          className="p-6 md:p-8 overflow-y-auto custom-scrollbar"
+        >
+          <div className="prose prose-invert max-w-none mb-8">
+            <p className="text-gray-300 text-lg leading-relaxed">{project.description}</p>
+          </div>
+
+          <div className="mb-8">
+            <h3 className="text-sm uppercase tracking-wider text-gray-500 font-mono mb-4">{t('projects.modal.tech')}</h3>
+            <div className="flex flex-wrap gap-2">
+              {project.tech.map((t) => (
+                <motion.span
+                  key={t}
+                  whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(0, 240, 255, 0.15)" }}
+                  className="cursor-default text-sm font-mono text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 px-3 py-1.5 rounded-md shadow-[0_0_10px_rgba(0,240,255,0.05)] transition-colors select-none"
+                >
+                  {t}
+                </motion.span>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-white/10">
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 bg-accent-cyan text-black font-bold py-3 px-6 rounded hover:bg-white transition-colors flex items-center justify-center text-center shadow-[0_0_20px_rgba(0,240,255,0.3)] hover:shadow-[0_0_30px_rgba(0,240,255,0.5)]"
+            >
+              <ExternalLink size={18} className="mr-2" /> Live Demo
+            </a>
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 bg-white/5 border border-white/10 text-white font-bold py-3 px-6 rounded hover:bg-white/10 transition-colors flex items-center justify-center text-center hover:border-white/30"
+            >
+              <Github size={18} className="mr-2" /> Source Code
+            </a>
+          </div>
+        </motion.div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+const Projects: React.FC = () => {
+  const { t, language } = useLanguage();
+  const [visibleCount, setVisibleCount] = useState(3);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  // Data Proyek didefinisikan di dalam komponen untuk merespons perubahan bahasa
+  const allProjects = [
+    {
+      id: 1,
+      title: "Personal Website",
+      description: language === 'id'
+        ? "Website pribadi saya, saya membuat website ini untuk menampilkan profil, skill dan project saya. Serta tempat saya untuk mencoba teknologi baru."
+        : "My personal website, I created this website to display my profile, skills and projects. As well as my place to try new technology.",
+      tech: ["VueJS", "HTML", "CSS", "JavaScript"],
+      link: "https://portfolio-tomi.vercel.app/",
+      github: "https://github.com/Tomi-012",
+      image: "https://masrori.my.id/fto_tmi/Portfolio_Tomi.png"
+    },
+    {
+      id: 2,
+      title: "Website Portofolio V2",
+      description: language === 'id'
+        ? "Website pribadi saya, saya membuat website ini untuk menampilkan profil, skill dan project saya. Serta tempat saya untuk mencoba teknologi baru."
+        : "My personal website, I created this website to display my profile, skills and projects. As well as my place to try new technology.",
+      tech: ["React", "Vite", "Tailwind CSS"],
+      link: "https://portofolio-tomi-v2.vercel.app/",
+      github: "https://github.com/Tomi-012",
+      image: "https://masrori.my.id/fto_tmi/portofolio-v2.png"
+    },
+    {
+      id: 3,
+      title: "Website Portofolio V3",
+      description: language === 'id'
+        ? "Versi terbaru dari website portofolio pribadi saya dengan desain modern dan pengalaman pengguna yang lebih baik."
+        : "Latest version of my personal portfolio website with modern design and enhanced user experience.",
+      tech: ["React", "Vite", "Tailwind CSS", "TypeScript"],
+      link: "https://portofolio-tomi-v3-ei.vercel.app",
+      github: "https://github.com/Tomi-012",
+      image: "https://masrori.my.id/fto_tmi/Portofolio-tema-raiden.png"
+    },
+    {
+      id: 4,
+      title: "Website List Joki",
+      description: language === 'id'
+        ? "Website ini dibuat untuk menawarkan layanan perawatan akun game: login harian, leveling, dan event mingguan. Aman, cepat, dan terpercaya."
+        : "This website is created to offer game account maintenance services: daily login, leveling, and weekly events. Safe, fast, and reliable.",
+      tech: ["Genshin Impact", "Honkai Star Rail"],
+      link: "https://joki.masrori.my.id/",
+      github: "https://github.com/Tomi-012",
+      image: "https://masrori.my.id/fto_tmi/List_Joki.png"
+    },
+    {
+      id: 5,
+      title: "Website Shiraori Joki V2",
+      description: language === 'id'
+        ? "Versi kedua dari website Shiraori Joki dengan desain dan fitur yang ditingkatkan untuk layanan akun game."
+        : "Second version of Shiraori Joki website with improved design and features for game account services.",
+      tech: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
+      link: "https://web-shiraori-joki-v2.vercel.app/#testimoni",
+      github: "https://github.com/Tomi-012",
+      image: "/img/web-jasa-joki-v2.png"
+    },
+    {
+      id: 6,
+      title: "Project PKM",
+      description: language === 'id'
+        ? "Website project PKM (Program Kreativitas Mahasiswa) yang menampilkan kreativitas dan inovasi mahasiswa."
+        : "PKM (Program Kreativitas Mahasiswa) project website showcasing student creativity and innovation.",
+      tech: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
+      link: "https://project-pkm.vercel.app/",
+      github: "https://github.com/Tomi-012",
+      image: "/img/project-pkm.png"
+    },
+    {
+      id: 7,
+      title: "Dashboard E-Commerce",
+      description: language === 'id'
+        ? "Dashboard e-commerce untuk mengelola produk segar dengan fitur lengkap untuk inventaris, penjualan, dan pelaporan."
+        : "E-commerce dashboard for managing fresh products with complete features for inventory, sales, and reporting.",
+      tech: ["React", "Next.JS", "TypeScript", "Tailwind CSS"],
+      link: "https://sumber-segar.com",
+      github: "https://github.com/Tomi-012",
+      image: "https://masrori.my.id/fto_tmi/Sumber%20Segar%20Dashboard.png"
+    },
+    {
+      id: 8,
+      title: "Lumichan AI",
+      description: language === 'id'
+        ? "Aplikasi chatbot bertenaga AI dengan kemampuan percakapan cerdas dan antarmuka pengguna modern."
+        : "AI-powered chatbot application with intelligent conversation capabilities and modern user interface.",
+      tech: ["React", "Next.js", "Tailwind CSS", "JavaScript", "Emotion", "AI API"],
+      link: "https://lumichan-ai.masrori.my.id/",
+      github: "https://github.com/Tomi-012",
+      image: "/img/lumichan-ai.png"
+    },
+    {
+      id: 9,
+      title: "Perpustakaan Digital",
+      description: language === 'id'
+        ? "Sistem manajemen perpustakaan digital untuk mengorganisir dan mengelola koleksi buku dengan antarmuka modern."
+        : "Digital library management system for organizing and managing book collections with modern interface.",
+      tech: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+      link: "https://perpus.masrori.my.id/",
+      github: "https://github.com/Tomi-012",
+      image: "/img/perpustakaan.png"
+    },
+    {
+      id: 10,
+      title: "Traffic RNN",
+      description: language === 'id'
+        ? "Aplikasi prediksi lalu lintas menggunakan Recurrent Neural Network (RNN) untuk analisis lalu lintas cerdas."
+        : "Traffic prediction application using Recurrent Neural Network (RNN) for intelligent traffic analysis.",
+      tech: ["Python", "TensorFlow", "RNN", "React", "Vite", "Tailwind CSS"],
+      link: "https://traffic-rnn.vercel.app/",
+      github: "https://github.com/Tomi-012",
+      image: "/img/trafic-rnn_e-learning-unpam.png"
+    },
+    {
+      id: 11,
+      title: "SawitMart",
+      description: language === 'id'
+        ? "Aplikasi web yang dikembangkan menggunakan Angular dan Golang dengan SawitDB."
+        : "Web application developed using Angular and Golang with SawitDB.",
+      tech: ["Angular", "HTML", "Golang", "SawitDB", "TypeScript", "Tailwind CSS"],
+      link: "https://sawitmart.masrori.my.id/",
+      github: "https://github.com/Tomi-012",
+      image: "/img/sawitmart.png"
+    },
+    {
+      id: 12,
+      title: "Website PT.Cipta Hospital",
+      description: language === 'id'
+        ? "Saya membuat website ini untuk mempromosikan PT. Cipta Hospital, dalam hal layanan, dll. dan ini untuk menyelesaikan project tugas kuliah."
+        : "I created this website to promote PT. Cipta Hospital, in terms of services, etc. and this is to complete a project for a college assignment.",
+      tech: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+      link: "https://web-rs-pt-cipta-hospital.vercel.app/",
+      github: "https://github.com/Tomi-012",
+      image: "https://masrori.my.id/fto_tmi/PT.Cipta%20Hospital.png"
+    },
+    {
+      id: 13,
+      title: "Login Register",
+      description: language === 'id'
+        ? "Implementasi antarmuka Login & Register yang responsif."
+        : "A responsive Login & Register interface implementation.",
+      tech: ["HTML", "JavaScript", "PHP", "Tailwind CSS"],
+      link: "https://login-register-seven-gules.vercel.app/",
+      github: "https://github.com/Tomi-012",
+      image: "/img/login-register.png"
+    }
+  ];
+
+  const handleLoadMore = () => {
+    setIsLoadingMore(true);
+    // Simulate network delay for effect
+    setTimeout(() => {
+      setVisibleCount((prev) => Math.min(prev + 3, allProjects.length));
+      setIsLoadingMore(false);
+    }, 600);
+  };
+
+  const displayedProjects = allProjects.slice(0, visibleCount);
+  const hasMore = visibleCount < allProjects.length;
+
+  return (
+    <section id="projects" className="py-20 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="mb-12"
+        >
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 flex items-center">
+            <span className="text-accent-cyan mr-2">03.</span> {t('projects.title')}
+          </h2>
+          <div className="h-1 w-20 bg-accent-purple"></div>
+        </motion.div>
+
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
+          {displayedProjects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onClick={setSelectedProject}
+              viewDetailText={t('projects.viewDetail')}
+            />
+          ))}
+        </motion.div>
+
+        <div className="mt-12 text-center space-y-4">
+          {hasMore && (
+            <button
+              onClick={handleLoadMore}
+              disabled={isLoadingMore}
+              className="px-8 py-3 bg-transparent border border-accent-cyan/50 text-accent-cyan rounded hover:bg-accent-cyan/10 hover:border-accent-cyan transition-all flex items-center mx-auto font-mono uppercase tracking-wider text-sm group"
+            >
+              {isLoadingMore ? (
+                <>
+                  <Loader2 size={16} className="mr-2 animate-spin" /> {t('projects.loading')}
+                </>
+              ) : (
+                <>
+                  <PlusCircle size={16} className="mr-2 group-hover:rotate-90 transition-transform" /> {t('projects.loadMore')}
+                </>
+              )}
+            </button>
+          )}
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+          >
+            <a href="https://github.com/Tomi-012" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-gray-400 hover:text-white font-mono border-b border-transparent hover:border-accent-cyan transition-all pb-1 cursor-pointer text-xs mt-4">
+              {t('projects.viewArchive')} <ExternalLink size={12} className="ml-2" />
+            </a>
+          </motion.div>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {selectedProject && (
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        )}
+      </AnimatePresence>
+    </section>
+  );
+};
+
+export default Projects;

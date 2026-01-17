@@ -1,0 +1,183 @@
+import React, { createContext, useContext, useState, ReactNode } from 'react';
+
+type Language = 'id' | 'en';
+
+interface LanguageContextType {
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  t: (key: string) => string;
+}
+
+const translations = {
+  id: {
+    // Navbar
+    'nav.about': 'Tentang',
+    'nav.skills': 'Keahlian',
+    'nav.projects': 'Proyek',
+    'nav.blog': 'Blog',
+    'nav.contact': 'Hubungi',
+    'nav.scanning': 'Memindai...',
+    'nav.fixing': 'TERDETEKSI! MEMPERBAIKI...',
+    
+    // Hero
+    'hero.role': 'Full Stack Developer',
+    'hero.title.1': 'Membangun',
+    'hero.title.2': 'Masa Depan Digital',
+    'hero.desc': 'Saya merancang dan mengembangkan pengalaman web yang menarik dengan fokus pada kinerja, estetika, dan kode yang bersih.',
+    'hero.cta.projects': 'Lihat Karya Saya',
+    'hero.cta.cv': 'Unduh CV',
+
+    // About
+    'about.title': 'Tentang Saya',
+    'about.p1': 'Halo! Saya seorang Software Engineer yang bersemangat dalam membangun hal-hal yang hidup di internet.',
+    'about.p2': 'Fokus utama saya hari ini adalah membangun produk digital yang mudah diakses dan inklusif.',
+    'about.tech': 'Berikut adalah beberapa teknologi yang sedang saya kerjakan baru-baru ini:',
+
+    // Skills
+    'skills.title': 'Keahlian Teknis',
+    'skills.frontend.title': 'Pengembangan Frontend',
+    'skills.frontend.desc': 'Menciptakan antarmuka yang responsif dan interaktif menggunakan teknologi modern.',
+    'skills.backend.title': 'Backend & API',
+    'skills.backend.desc': 'Membangun infrastruktur server yang aman dan skalabel.',
+    'skills.devops.title': 'DevOps & Tools',
+    'skills.devops.desc': 'Deployment otomatis dan manajemen cloud.',
+
+    // Projects
+    'projects.title': 'Proyek Unggulan',
+    'projects.viewDetail': 'Lihat Detail',
+    'projects.loadMore': 'Muat Lebih Banyak',
+    'projects.loading': 'Memuat...',
+    'projects.viewArchive': 'Lihat arsip lengkap di GitHub',
+    'projects.modal.tech': 'Teknologi',
+    'projects.modal.solo': 'Proyek Solo',
+
+    // Contact
+    'contact.next': 'Apa Selanjutnya?',
+    'contact.title': 'Hubungi Saya',
+    'contact.desc': 'Saya sedang mencari peluang baru. Baik Anda memiliki pertanyaan atau hanya ingin menyapa, kotak masuk saya selalu terbuka!',
+    'contact.info': 'Informasi Kontak',
+    'contact.form.name': 'Nama',
+    'contact.form.email': 'Email',
+    'contact.form.message': 'Pesan Anda...',
+    'contact.btn.send': 'Kirim Pesan',
+    'contact.btn.sending': 'Mengirim...',
+    'contact.btn.sent': 'Terkirim!',
+    'contact.emailDirect': 'Kirim Email Langsung',
+
+    // Blog
+    'blog.title': 'Blog & Artikel',
+    'blog.subtitle': 'Artikel terbaru dari DEV.to Community',
+    'blog.loading': 'Memuat artikel...',
+    'blog.retry': 'Coba Lagi',
+    'blog.loadMore': 'Muat Lebih Banyak',
+    'blog.viewMore': 'Lihat lebih banyak di DEV.to',
+    'blog.viewAll': 'Lihat Semua Artikel',
+    'blog.backHome': 'Kembali ke Beranda',
+    'blog.pageTitle': 'Blog & Artikel',
+    'blog.pageSubtitle': 'Kumpulan artikel terbaru dari komunitas DEV.to tentang programming, teknologi, dan pengembangan software.',
+    'blog.searchPlaceholder': 'Cari artikel...',
+    'blog.noResults': 'Tidak ada artikel yang ditemukan.',
+
+    // Footer
+    'footer.made': 'Dirancang & Dibangun oleh Mas Tomi',
+    'footer.copyright': 'Hak Cipta Dilindungi.',
+  },
+  en: {
+    // Navbar
+    'nav.about': 'About',
+    'nav.skills': 'Skills',
+    'nav.projects': 'Projects',
+    'nav.blog': 'Blog',
+    'nav.contact': 'Contact',
+    'nav.scanning': 'Scanning...',
+    'nav.fixing': 'DETECTED! FIXING...',
+
+    // Hero
+    'hero.role': 'Full Stack Developer',
+    'hero.title.1': 'Building the',
+    'hero.title.2': 'Digital Future',
+    'hero.desc': 'I design and develop engaging web experiences with a focus on performance, aesthetics, and clean code.',
+    'hero.cta.projects': 'View My Work',
+    'hero.cta.cv': 'Download CV',
+
+    // About
+    'about.title': 'About Me',
+    'about.p1': 'Hello! I am a Software Engineer passionate about building things that live on the internet.',
+    'about.p2': 'My main focus today is building accessible and inclusive digital products.',
+    'about.tech': 'Here are a few technologies I\'ve been working with recently:',
+
+    // Skills
+    'skills.title': 'Technical Skills',
+    'skills.frontend.title': 'Frontend Development',
+    'skills.frontend.desc': 'Creating responsive and interactive interfaces using modern tech.',
+    'skills.backend.title': 'Backend & API',
+    'skills.backend.desc': 'Building secure and scalable server infrastructure.',
+    'skills.devops.title': 'DevOps & Tools',
+    'skills.devops.desc': 'Automated deployment and cloud management.',
+
+    // Projects
+    'projects.title': 'Featured Projects',
+    'projects.viewDetail': 'View Details',
+    'projects.loadMore': 'Load More',
+    'projects.loading': 'Loading...',
+    'projects.viewArchive': 'View full archive on GitHub',
+    'projects.modal.tech': 'Technologies',
+    'projects.modal.solo': 'Solo Project',
+
+    // Contact
+    'contact.next': 'What\'s Next?',
+    'contact.title': 'Get In Touch',
+    'contact.desc': 'I am currently looking for new opportunities. Whether you have a question or just want to say hi, my inbox is always open!',
+    'contact.info': 'Contact Info',
+    'contact.form.name': 'Name',
+    'contact.form.email': 'Email',
+    'contact.form.message': 'Your Message...',
+    'contact.btn.send': 'Send Message',
+    'contact.btn.sending': 'Sending...',
+    'contact.btn.sent': 'Sent!',
+    'contact.emailDirect': 'Send Direct Email',
+
+    // Blog
+    'blog.title': 'Blog & Articles',
+    'blog.subtitle': 'Latest articles from DEV.to Community',
+    'blog.loading': 'Loading articles...',
+    'blog.retry': 'Try Again',
+    'blog.loadMore': 'Load More',
+    'blog.viewMore': 'View more on DEV.to',
+    'blog.viewAll': 'View All Articles',
+    'blog.backHome': 'Back to Home',
+    'blog.pageTitle': 'Blog & Articles',
+    'blog.pageSubtitle': 'Collection of latest articles from DEV.to community about programming, technology, and software development.',
+    'blog.searchPlaceholder': 'Search articles...',
+    'blog.noResults': 'No articles found.',
+
+    // Footer
+    'footer.made': 'Designed & Built by IT Professional',
+    'footer.copyright': 'All Rights Reserved.',
+  }
+};
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const [language, setLanguage] = useState<Language>('id');
+
+  const t = (key: string): string => {
+    // @ts-ignore
+    return translations[language][key] || key;
+  };
+
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+};
+
+export const useLanguage = () => {
+  const context = useContext(LanguageContext);
+  if (context === undefined) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+};
