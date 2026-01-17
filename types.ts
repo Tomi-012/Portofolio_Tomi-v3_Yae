@@ -1,5 +1,3 @@
-import { LucideIcon } from 'lucide-react';
-
 export interface Project {
   id: number;
   title: string;
@@ -8,6 +6,8 @@ export interface Project {
   link: string;
   github: string;
   image: string;
+  year: string;
+  isTeam: boolean;
 }
 
 export interface Skill {

@@ -110,9 +110,9 @@ const Hero: React.FC = () => {
                   </div>
                   
                   <div className="font-mono text-[5px] sm:text-[6px] text-accent-cyan mb-0.5 opacity-70">class Archon extends Deity {`{`}</div>
-                  <div className="font-mono text-[5px] sm:text-[6px] text-gray-300 ml-1 z-10 leading-relaxed">
+                   <div className="font-mono text-[5px] sm:text-[6px] text-gray-300 ml-1 z-10 leading-relaxed">
                     <span className="text-accent-purple">constructor</span>() {`{`}<br/>
-                    &nbsp;&nbsp;<span className="text-gray-500">// Initialize Ideal</span><br/>
+                    &nbsp;&nbsp;<span className="text-gray-500">{/* Initialize Ideal */}</span><br/>
                     &nbsp;&nbsp;this.ideal = <span className="text-accent-gold">"Eternity"</span>;<br/>
                     &nbsp;&nbsp;this.element = <span className="text-accent-cyan">"Electro"</span>;<br/>
                     &nbsp;&nbsp;this.weapon = <span className="text-green-400">"Engulfing"</span>;<br/>
@@ -242,7 +242,7 @@ const Hero: React.FC = () => {
                         <div className="font-mono text-xs text-accent-cyan mb-2 self-start opacity-70">class Archon extends Deity {`{`}</div>
                         <div className="font-mono text-sm text-gray-300 self-start ml-4 z-10">
                            <span className="text-accent-purple">constructor</span>() {`{`}<br/>
-                           &nbsp;&nbsp;<span className="text-gray-500">// Initialize Ideal</span><br/>
+                           &nbsp;&nbsp;<span className="text-gray-500">{/* Initialize Ideal */}</span><br/>
                            &nbsp;&nbsp;this.ideal = <span className="text-accent-gold">"Eternity"</span>;<br/>
                            &nbsp;&nbsp;this.element = <span className="text-accent-cyan">"Electro"</span>;<br/>
                            &nbsp;&nbsp;this.weapon = <span className="text-green-400">"Engulfing Lightning"</span>;<br/>

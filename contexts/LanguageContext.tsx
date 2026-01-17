@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, use, useState, ReactNode } from 'react';
 
 type Language = 'id' | 'en' | 'ja';
 
@@ -50,6 +50,7 @@ const translations: Record<Language, Record<string, string>> = {
     'projects.viewArchive': 'Lihat arsip lengkap di GitHub',
     'projects.modal.tech': 'Teknologi',
     'projects.modal.solo': 'Proyek Solo',
+    'projects.modal.team': 'Proyek Tim',
 
     // Contact
     'contact.next': 'Apa Selanjutnya?',
@@ -123,6 +124,7 @@ const translations: Record<Language, Record<string, string>> = {
     'projects.viewArchive': 'View full archive on GitHub',
     'projects.modal.tech': 'Technologies',
     'projects.modal.solo': 'Solo Project',
+    'projects.modal.team': 'Team Project',
 
     // Contact
     'contact.next': 'What\'s Next?',
@@ -196,6 +198,7 @@ const translations: Record<Language, Record<string, string>> = {
     'projects.viewArchive': 'GitHubで全アーカイブを見る',
     'projects.modal.tech': '使用技術',
     'projects.modal.solo': '個人プロジェクト',
+    'projects.modal.team': 'チームプロジェクト',
 
     // Contact
     'contact.next': '次のステップは？',
@@ -240,14 +243,14 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   };
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext value={{ language, setLanguage, t }}>
       {children}
-    </LanguageContext.Provider>
+    </LanguageContext>
   );
 };
 
 export const useLanguage = () => {
-  const context = useContext(LanguageContext);
+  const context = use(LanguageContext);
   if (context === undefined) {
     throw new Error('useLanguage must be used within a LanguageProvider');
   }

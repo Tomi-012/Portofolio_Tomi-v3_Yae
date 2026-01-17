@@ -112,9 +112,9 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
             <div className="absolute inset-0 overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-b from-black via-black/30 to-black pointer-events-none" />
               <div className="absolute inset-0 bg-gradient-to-r from-black via-black/10 to-transparent pointer-events-none" />
-              <div className="absolute inset-0 flex flex-col justify-end gap-[6px] text-[11px] sm:text-xs leading-5 text-green-400/55 drop-shadow-[0_0_4px_rgba(34,197,94,0.2)]">
-                {terminalLines.slice(-60).map((line, idx) => (
-                  <div key={idx} className="whitespace-nowrap opacity-80">
+                <div className="absolute inset-0 flex flex-col justify-end gap-[6px] text-[11px] sm:text-xs leading-5 text-green-400/55 drop-shadow-[0_0_4px_rgba(34,197,94,0.2)]">
+                {terminalLines.slice(-60).map((line) => (
+                  <div key={line} className="whitespace-nowrap opacity-80">
                     {line}
                   </div>
                 ))}

@@ -125,8 +125,8 @@ const ProjectModal: React.FC<{ project: Project; onClose: () => void }> = ({ pro
           <div className="absolute bottom-6 left-6 right-6">
             <motion.h2 layoutId={`project-title-${project.id}`} className="text-3xl md:text-4xl font-bold text-white mb-2">{project.title}</motion.h2>
             <div className="flex space-x-4 text-sm font-mono text-accent-cyan">
-              <span className="flex items-center"><Calendar size={14} className="mr-1" /> 2023</span>
-              <span className="flex items-center"><User size={14} className="mr-1" /> {t('projects.modal.solo')}</span>
+              <span className="flex items-center"><Calendar size={14} className="mr-1" /> {project.year}</span>
+              <span className="flex items-center"><User size={14} className="mr-1" /> {project.isTeam ? t('projects.modal.team') : t('projects.modal.solo')}</span>
             </div>
           </div>
         </div>
@@ -206,7 +206,9 @@ const Projects: React.FC = () => {
       tech: ["VueJS", "HTML", "CSS", "JavaScript"],
       link: "https://portfolio-tomi.vercel.app/",
       github: "https://github.com/Tomi-012",
-      image: "https://masrori.my.id/fto_tmi/Portfolio_Tomi.png"
+      image: "https://masrori.my.id/fto_tmi/Portfolio_Tomi.png",
+      year: "2024",
+      isTeam: false
     },
     {
       id: 2,
@@ -219,7 +221,9 @@ const Projects: React.FC = () => {
       tech: ["React", "Vite", "Tailwind CSS"],
       link: "https://portofolio-tomi-v2.vercel.app/",
       github: "https://github.com/Tomi-012",
-      image: "https://masrori.my.id/fto_tmi/portofolio-v2.png"
+      image: "https://masrori.my.id/fto_tmi/portofolio-v2.png",
+      year: "2024",
+      isTeam: false
     },
     {
       id: 3,
@@ -232,7 +236,9 @@ const Projects: React.FC = () => {
       tech: ["React", "Vite", "Tailwind CSS", "TypeScript"],
       link: "https://portofolio-tomi-v3-ei.vercel.app",
       github: "https://github.com/Tomi-012",
-      image: "https://masrori.my.id/fto_tmi/Portofolio-tema-raiden.png"
+      image: "https://masrori.my.id/fto_tmi/Portofolio-tema-raiden.png",
+      year: "2025",
+      isTeam: false
     },
     {
       id: 4,
@@ -245,7 +251,9 @@ const Projects: React.FC = () => {
       tech: ["Genshin Impact", "Honkai Star Rail"],
       link: "https://list-joki.vercel.app/",
       github: "https://github.com/Tomi-012",
-      image: "https://masrori.my.id/fto_tmi/List_Joki.png"
+      image: "https://masrori.my.id/fto_tmi/List_Joki.png",
+      year: "2024",
+      isTeam: false
     },
     {
       id: 5,
@@ -258,7 +266,9 @@ const Projects: React.FC = () => {
       tech: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
       link: "https://web-shiraori-joki-v2.vercel.app/",
       github: "https://github.com/Tomi-012",
-      image: "/img/web-jasa-joki-v2.png"
+      image: "/img/web-jasa-joki-v2.png",
+      year: "2025",
+      isTeam: true
     },
     {
       id: 6,
@@ -271,7 +281,9 @@ const Projects: React.FC = () => {
       tech: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
       link: "https://project-pkm.vercel.app/",
       github: "https://github.com/Tomi-012",
-      image: "/img/project-pkm.png"
+      image: "/img/project-pkm.png",
+      year: "2025",
+      isTeam: true
     },
     {
       id: 7,
@@ -284,7 +296,9 @@ const Projects: React.FC = () => {
       tech: ["React", "Next.JS", "TypeScript", "Tailwind CSS"],
       link: "https://sumber-segar.com",
       github: "https://github.com/Tomi-012",
-      image: "https://masrori.my.id/fto_tmi/Sumber%20Segar%20Dashboard.png"
+      image: "https://masrori.my.id/fto_tmi/Sumber%20Segar%20Dashboard.png",
+      year: "2025",
+      isTeam: false
     },
     {
       id: 8,
@@ -297,7 +311,9 @@ const Projects: React.FC = () => {
       tech: ["React", "Next.js", "Tailwind CSS", "JavaScript", "Emotion", "AI API"],
       link: "https://lumichan-ai.masrori.my.id/",
       github: "https://github.com/Tomi-012",
-      image: "/img/lumichan-ai.png"
+      image: "/img/lumichan-ai.png",
+      year: "2025",
+      isTeam: false
     },
     {
       id: 9,
@@ -310,7 +326,9 @@ const Projects: React.FC = () => {
       tech: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
       link: "https://perpus.masrori.my.id/",
       github: "https://github.com/Tomi-012",
-      image: "/img/perpustakaan.png"
+      image: "/img/perpustakaan.png",
+      year: "2025",
+      isTeam: false
     },
     {
       id: 10,
@@ -323,7 +341,9 @@ const Projects: React.FC = () => {
       tech: ["Python", "TensorFlow", "RNN", "React", "Vite", "Tailwind CSS"],
       link: "https://traffic-rnn.vercel.app/",
       github: "https://github.com/Tomi-012",
-      image: "/img/trafic-rnn_e-learning-unpam.png"
+      image: "/img/trafic-rnn_e-learning-unpam.png",
+      year: "2025",
+      isTeam: true
     },
     {
       id: 11,
@@ -336,7 +356,9 @@ const Projects: React.FC = () => {
       tech: ["Angular", "HTML", "Golang", "SawitDB", "TypeScript", "Tailwind CSS"],
       link: "https://sawitmart.masrori.my.id/",
       github: "https://github.com/Tomi-012",
-      image: "/img/sawitmart.png"
+      image: "/img/sawitmart.png",
+      year: "2025",
+      isTeam: false
     },
     {
       id: 12,
@@ -349,7 +371,9 @@ const Projects: React.FC = () => {
       tech: ["HTML", "CSS", "JavaScript", "Bootstrap"],
       link: "https://web-rs-pt-cipta-hospital.vercel.app/",
       github: "https://github.com/Tomi-012",
-      image: "https://masrori.my.id/fto_tmi/PT.Cipta%20Hospital.png"
+      image: "https://masrori.my.id/fto_tmi/PT.Cipta%20Hospital.png",
+      year: "2025",
+      isTeam: false
     },
     {
       id: 13,
@@ -362,7 +386,9 @@ const Projects: React.FC = () => {
       tech: ["HTML", "JavaScript", "PHP", "Tailwind CSS"],
       link: "https://login-register-seven-gules.vercel.app/",
       github: "https://github.com/Tomi-012",
-      image: "/img/login-register.png"
+      image: "/img/login-register.png",
+      year: "2025",
+      isTeam: false
     }
   ];
 

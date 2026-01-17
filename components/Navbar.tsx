@@ -119,10 +119,9 @@ const ScrambleText: React.FC<{ text: string; delay?: number, className?: string 
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   
   useEffect(() => {
-    let timeout: ReturnType<typeof setTimeout>;
-    let interval: ReturnType<typeof setInterval>;
+    let interval: ReturnType<typeof setInterval> | undefined;
     
-    timeout = setTimeout(() => {
+    const timeout = setTimeout(() => {
       let iteration = 0;
       interval = setInterval(() => {
         setDisplay(
