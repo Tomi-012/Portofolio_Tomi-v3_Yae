@@ -153,6 +153,7 @@ const ScrambleText: React.FC<{ text: string; delay?: number, className?: string 
 
 const Navbar: React.FC = () => {
   const { language, setLanguage, t } = useLanguage();
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   
@@ -186,6 +187,18 @@ const Navbar: React.FC = () => {
     }, 3000);
     return () => clearInterval(iconInterval);
   }, [logoIcons.length]);
+
+  // Efek tutup dropdown ketika klik di luar
+  useEffect(() => {
+    const handleClickOutside = () => {
+      if (isDropdownOpen) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isDropdownOpen]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (navRef.current && fixingIndex === null) {
@@ -419,50 +432,139 @@ const Navbar: React.FC = () => {
             </div>
 
             {/* Language Switcher */}
-            <div className="ml-8 flex items-center">
-              <div className="flex items-center space-x-1 font-mono text-sm border border-white/10 rounded hover:border-accent-cyan/50 hover:shadow-[0_0_10px_rgba(192,132,252,0.3)] transition-all">
-                <Globe size={14} className="text-gray-400 ml-2" />
-                <button 
-                  onClick={() => setLanguage('id')}
-                  className={`px-2 py-1 transition-colors ${language === 'id' ? 'text-accent-cyan font-bold' : 'text-gray-400 hover:text-white'}`}
+            <div className="ml-8 flex items-center relative">
+              <div className="relative">
+                <button
+                  onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                  className="flex items-center space-x-2 font-mono text-sm border border-white/10 rounded-lg hover:border-accent-cyan/50 hover:shadow-[0_0_10px_rgba(192,132,252,0.3)] transition-all px-3 py-2 bg-dark-800/80 backdrop-blur-md"
                 >
-                  ID
+                  <Globe size={14} className="text-gray-400" />
+                  <span className="text-accent-cyan font-bold">{language.toUpperCase()}</span>
                 </button>
-                <span className="text-gray-600">|</span>
-                <button 
-                  onClick={() => setLanguage('en')}
-                  className={`px-2 py-1 transition-colors ${language === 'en' ? 'text-accent-cyan font-bold' : 'text-gray-400 hover:text-white'}`}
-                >
-                  EN
-                </button>
-                <span className="text-gray-600">|</span>
-                <button 
-                  onClick={() => setLanguage('ja')}
-                  className={`px-2 py-1 pr-3 transition-colors ${language === 'ja' ? 'text-accent-cyan font-bold' : 'text-gray-400 hover:text-white'}`}
-                >
-                  JP
-                </button>
+
+                {/* Dropdown Menu */}
+                <AnimatePresence>
+                  {isDropdownOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                      transition={{ duration: 0.2 }}
+                      className="absolute top-full mt-2 right-0 w-32 bg-dark-800/95 backdrop-blur-md border border-white/10 rounded-lg shadow-xl z-50 overflow-hidden"
+                    >
+                      <div className="py-1">
+                        <button
+                          onClick={() => {
+                            setLanguage('id');
+                            setIsDropdownOpen(false);
+                          }}
+                          className={`w-full text-left px-4 py-2 font-mono text-sm transition-colors ${
+                            language === 'id'
+                              ? 'bg-accent-cyan/20 text-accent-cyan font-bold'
+                              : 'text-gray-400 hover:text-white hover:bg-white/5'
+                          }`}
+                        >
+                          🇮🇩 Indonesian
+                        </button>
+                        <button
+                          onClick={() => {
+                            setLanguage('en');
+                            setIsDropdownOpen(false);
+                          }}
+                          className={`w-full text-left px-4 py-2 font-mono text-sm transition-colors ${
+                            language === 'en'
+                              ? 'bg-accent-cyan/20 text-accent-cyan font-bold'
+                              : 'text-gray-400 hover:text-white hover:bg-white/5'
+                          }`}
+                        >
+                          🇬🇧 English
+                        </button>
+                        <button
+                          onClick={() => {
+                            setLanguage('ja');
+                            setIsDropdownOpen(false);
+                          }}
+                          className={`w-full text-left px-4 py-2 font-mono text-sm transition-colors ${
+                            language === 'ja'
+                              ? 'bg-accent-cyan/20 text-accent-cyan font-bold'
+                              : 'text-gray-400 hover:text-white hover:bg-white/5'
+                          }`}
+                        >
+                          🇯🇵 日本語
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           </div>
           
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center gap-2">
-             <div className="flex items-center font-mono text-sm">
-               <button 
-                  onClick={() => setLanguage('id')}
-                  className={`px-1 ${language === 'id' ? 'text-accent-cyan font-bold' : 'text-gray-400'}`}
-                >ID</button>
-                <span className="text-gray-600">/</span>
-                <button 
-                  onClick={() => setLanguage('en')}
-                  className={`px-1 ${language === 'en' ? 'text-accent-cyan font-bold' : 'text-gray-400'}`}
-                >EN</button>
-                <span className="text-gray-600">/</span>
-                <button 
-                  onClick={() => setLanguage('ja')}
-                  className={`px-1 ${language === 'ja' ? 'text-accent-cyan font-bold' : 'text-gray-400'}`}
-                >JP</button>
+             <div className="relative">
+               <button
+                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                 className="flex items-center space-x-2 font-mono text-sm border border-white/10 rounded-lg hover:border-accent-cyan/50 px-3 py-2 bg-dark-800/80 backdrop-blur-md"
+               >
+                 <Globe size={14} className="text-gray-400" />
+                 <span className="text-accent-cyan font-bold">{language.toUpperCase()}</span>
+               </button>
+
+               {/* Mobile Dropdown Menu */}
+               <AnimatePresence>
+                 {isDropdownOpen && (
+                   <motion.div
+                     initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                     animate={{ opacity: 1, y: 0, scale: 1 }}
+                     exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                     transition={{ duration: 0.2 }}
+                     className="absolute top-full mt-2 right-0 w-32 bg-dark-800/95 backdrop-blur-md border border-white/10 rounded-lg shadow-xl z-50 overflow-hidden"
+                   >
+                     <div className="py-1">
+                       <button
+                         onClick={() => {
+                           setLanguage('id');
+                           setIsDropdownOpen(false);
+                         }}
+                         className={`w-full text-left px-4 py-2 font-mono text-sm transition-colors ${
+                           language === 'id'
+                             ? 'bg-accent-cyan/20 text-accent-cyan font-bold'
+                             : 'text-gray-400 hover:text-white hover:bg-white/5'
+                         }`}
+                       >
+                         🇮🇩 ID
+                       </button>
+                       <button
+                         onClick={() => {
+                           setLanguage('en');
+                           setIsDropdownOpen(false);
+                         }}
+                         className={`w-full text-left px-4 py-2 font-mono text-sm transition-colors ${
+                           language === 'en'
+                             ? 'bg-accent-cyan/20 text-accent-cyan font-bold'
+                             : 'text-gray-400 hover:text-white hover:bg-white/5'
+                         }`}
+                       >
+                         🇬🇧 EN
+                       </button>
+                       <button
+                         onClick={() => {
+                           setLanguage('ja');
+                           setIsDropdownOpen(false);
+                         }}
+                         className={`w-full text-left px-4 py-2 font-mono text-sm transition-colors ${
+                           language === 'ja'
+                             ? 'bg-accent-cyan/20 text-accent-cyan font-bold'
+                             : 'text-gray-400 hover:text-white hover:bg-white/5'
+                         }`}
+                       >
+                         🇯🇵 JP
+                       </button>
+                     </div>
+                   </motion.div>
+                 )}
+               </AnimatePresence>
              </div>
             <motion.button
               whileTap={{ scale: 0.95 }}
