@@ -16,8 +16,8 @@ const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="py-8 text-center text-gray-500 text-sm font-mono relative z-10 bg-dark-900 border-t border-white/5">
-      <div className="flex justify-center space-x-6 mb-4">
+    <footer className="py-6 sm:py-8 text-center text-gray-500 text-xs sm:text-sm font-mono relative z-10 bg-dark-900 border-t border-white/5">
+      <div className="flex justify-center space-x-4 sm:space-x-6 mb-3 sm:mb-4">
         {socialLinks.map((social) => (
           <a
             key={social.label}
@@ -27,11 +27,11 @@ const Footer: React.FC = () => {
             className="text-gray-400 hover:text-accent-cyan transition-colors transform hover:-translate-y-1"
             aria-label={social.label}
           >
-            <social.icon size={20} />
+            <social.icon size={18} className="sm:w-5 sm:h-5" />
           </a>
         ))}
       </div>
-      <p className="mb-2">{t('footer.made')}</p>
+      <p className="mb-1 sm:mb-2 px-4">{t('footer.made')}</p>
       <p>&copy; {new Date().getFullYear()} {t('footer.copyright')}</p>
     </footer>
   );

@@ -91,12 +91,12 @@ const Hero: React.FC = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="flex items-center space-x-2 mb-6">
-              <span className="h-[1px] w-8 bg-accent-cyan"></span>
-              <span className="text-accent-cyan font-mono text-sm tracking-widest uppercase">{t('hero.role')}</span>
+            <div className="flex items-center space-x-2 mb-4 sm:mb-6">
+              <span className="h-[1px] w-6 sm:w-8 bg-accent-cyan"></span>
+              <span className="text-accent-cyan font-mono text-xs sm:text-sm tracking-widest uppercase">{t('hero.role')}</span>
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight min-h-[160px] md:min-h-[auto]">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 sm:mb-6 leading-tight min-h-[120px] sm:min-h-[140px] md:min-h-[auto]">
               <Typewriter 
                 text={t('hero.title.1')} 
                 delay={500} 
@@ -114,7 +114,7 @@ const Hero: React.FC = () => {
               </span>
             </h1>
             
-            <div className="text-gray-400 text-lg mb-8 max-w-lg leading-relaxed min-h-[100px] md:min-h-[80px]">
+            <div className="text-gray-400 text-base sm:text-lg mb-6 sm:mb-8 max-w-lg leading-relaxed min-h-[80px] sm:min-h-[100px] md:min-h-[80px]">
               <Typewriter 
                 text={t('hero.desc')} 
                 delay={2500} 
@@ -129,22 +129,22 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 4.5, duration: 1 }} 
-              className="flex flex-col sm:flex-row gap-4"
+              className="flex flex-col sm:flex-row gap-3 sm:gap-4"
             >
               <button 
                 onClick={handleScrollToProjects}
-                className="group relative px-6 py-3 bg-white text-black font-bold rounded-none overflow-hidden hover:bg-accent-cyan transition-colors duration-300 flex items-center justify-center cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_20px_rgba(192,132,252,0.6)]"
+                className="group relative px-4 sm:px-6 py-2.5 sm:py-3 bg-white text-black text-sm sm:text-base font-bold rounded-none overflow-hidden hover:bg-accent-cyan transition-colors duration-300 flex items-center justify-center cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_20px_rgba(192,132,252,0.6)]"
               >
                  <span className="relative z-10 flex items-center">
-                   {t('hero.cta.projects')} <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                   {t('hero.cta.projects')} <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform sm:w-[18px] sm:h-[18px]" />
                  </span>
               </button>
               
               <button 
                 onClick={handleDownloadCV}
-                className="px-6 py-3 border border-white/20 text-white hover:bg-white/10 transition-all flex items-center justify-center backdrop-blur-sm cursor-pointer hover:border-accent-cyan/50"
+                className="px-4 sm:px-6 py-2.5 sm:py-3 border border-white/20 text-white text-sm sm:text-base hover:bg-white/10 transition-all flex items-center justify-center backdrop-blur-sm cursor-pointer hover:border-accent-cyan/50"
               >
-                <Download size={18} className="mr-2" /> {t('hero.cta.cv')}
+                <Download size={16} className="mr-2 sm:w-[18px] sm:h-[18px]" /> {t('hero.cta.cv')}
               </button>
             </motion.div>
 
@@ -152,22 +152,22 @@ const Hero: React.FC = () => {
                initial={{ opacity: 0 }}
                animate={{ opacity: 1 }}
                transition={{ delay: 4.7, duration: 1 }}
-               className="mt-12 flex items-center space-x-6"
+               className="mt-8 sm:mt-12 flex items-center space-x-4 sm:space-x-6"
             >
                <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white hover:scale-110 transition-all transform hover:-translate-y-1">
-                 <Github size={24} />
+                 <Github size={20} className="sm:w-6 sm:h-6" />
                </a>
                <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white hover:scale-110 transition-all transform hover:-translate-y-1">
-                 <Linkedin size={24} />
+                 <Linkedin size={20} className="sm:w-6 sm:h-6" />
                </a>
                <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-pink-500 hover:scale-110 transition-all transform hover:-translate-y-1">
-                 <Instagram size={24} />
+                 <Instagram size={20} className="sm:w-6 sm:h-6" />
                </a>
                <a href={socialLinks.facebook} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-500 hover:scale-110 transition-all transform hover:-translate-y-1">
-                 <Facebook size={24} />
+                 <Facebook size={20} className="sm:w-6 sm:h-6" />
                </a>
                <a href={socialLinks.email} className="text-gray-400 hover:text-white hover:scale-110 transition-all transform hover:-translate-y-1">
-                 <Mail size={24} />
+                 <Mail size={20} className="sm:w-6 sm:h-6" />
                </a>
             </motion.div>
           </motion.div>

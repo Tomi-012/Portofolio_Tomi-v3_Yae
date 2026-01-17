@@ -26,7 +26,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, viewDetailT
       onClick={() => onClick(project)}
       className="group relative bg-dark-800 rounded-xl overflow-hidden border border-white/10 hover:border-accent-cyan/50 transition-all duration-300 flex flex-col h-full cursor-pointer shadow-lg hover:shadow-[0_0_20px_rgba(0,240,255,0.1)]"
     >
-      <div className="relative h-48 overflow-hidden">
+      <div className="relative h-36 sm:h-44 md:h-48 overflow-hidden">
         {/* Image and Overlay */}
         <div className="absolute inset-0 bg-accent-cyan/20 mix-blend-multiply group-hover:bg-transparent transition-all z-10 duration-500" />
         <motion.img
@@ -36,18 +36,18 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, viewDetailT
           className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out grayscale group-hover:grayscale-0"
         />
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-black/40 backdrop-blur-[2px]">
-          <span className="bg-black/70 text-white px-4 py-2 rounded-full text-sm font-mono border border-accent-cyan backdrop-blur-sm transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+          <span className="bg-black/70 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-mono border border-accent-cyan backdrop-blur-sm transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
             {viewDetailText}
           </span>
         </div>
       </div>
 
-      <div className="p-6 flex flex-col flex-grow relative z-30 bg-dark-800">
-        <div className="flex justify-between items-start mb-4">
+      <div className="p-4 sm:p-5 md:p-6 flex flex-col flex-grow relative z-30 bg-dark-800">
+        <div className="flex justify-between items-start mb-3 sm:mb-4">
           <div className="text-accent-cyan">
-            <Folder size={24} />
+            <Folder size={20} className="sm:w-6 sm:h-6" />
           </div>
-          <div className="flex space-x-4 relative z-40">
+          <div className="flex space-x-3 sm:space-x-4 relative z-40">
             <a
               href={project.github}
               onClick={(e) => { e.stopPropagation(); }}
@@ -55,7 +55,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, viewDetailT
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-accent-cyan hover:scale-110 transition-all p-1"
             >
-              <Github size={20} />
+              <Github size={18} className="sm:w-5 sm:h-5" />
             </a>
             <a
               href={project.link}
@@ -64,24 +64,24 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, viewDetailT
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-accent-cyan hover:scale-110 transition-all p-1"
             >
-              <ExternalLink size={20} />
+              <ExternalLink size={18} className="sm:w-5 sm:h-5" />
             </a>
           </div>
         </div>
 
-        <motion.h3 layoutId={`project-title-${project.id}`} className="text-xl font-bold text-white mb-2 group-hover:text-accent-cyan transition-colors">{project.title}</motion.h3>
-        <p className="text-gray-400 text-sm mb-4 line-clamp-3 flex-grow">
+        <motion.h3 layoutId={`project-title-${project.id}`} className="text-base sm:text-lg md:text-xl font-bold text-white mb-2 group-hover:text-accent-cyan transition-colors">{project.title}</motion.h3>
+        <p className="text-gray-400 text-xs sm:text-sm mb-3 sm:mb-4 line-clamp-3 flex-grow">
           {project.description}
         </p>
 
-        <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-white/5">
+        <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-auto pt-3 sm:pt-4 border-t border-white/5">
           {project.tech.slice(0, 3).map((t) => (
-            <span key={t} className="text-xs font-mono text-accent-cyan bg-accent-cyan/10 px-2 py-1 rounded">
+            <span key={t} className="text-[10px] sm:text-xs font-mono text-accent-cyan bg-accent-cyan/10 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded">
               {t}
             </span>
           ))}
           {project.tech.length > 3 && (
-            <span className="text-xs font-mono text-gray-500 px-2 py-1">+{project.tech.length - 3}</span>
+            <span className="text-[10px] sm:text-xs font-mono text-gray-500 px-1.5 sm:px-2 py-0.5 sm:py-1">+{project.tech.length - 3}</span>
           )}
         </div>
       </div>
@@ -379,23 +379,23 @@ const Projects: React.FC = () => {
   const hasMore = visibleCount < allProjects.length;
 
   return (
-    <section id="projects" className="py-20 relative z-10">
+    <section id="projects" className="py-12 sm:py-16 md:py-20 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="mb-12"
+          className="mb-8 sm:mb-10 md:mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 flex items-center">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 flex items-center">
             <span className="text-accent-cyan mr-2">03.</span> {t('projects.title')}
           </h2>
-          <div className="h-1 w-20 bg-accent-purple"></div>
+          <div className="h-1 w-16 sm:w-20 bg-accent-purple"></div>
         </motion.div>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8"
         >
           {displayedProjects.map((project) => (
             <ProjectCard
@@ -407,20 +407,20 @@ const Projects: React.FC = () => {
           ))}
         </motion.div>
 
-        <div className="mt-12 text-center space-y-4">
+        <div className="mt-8 sm:mt-10 md:mt-12 text-center space-y-3 sm:space-y-4">
           {hasMore && (
             <button
               onClick={handleLoadMore}
               disabled={isLoadingMore}
-              className="px-8 py-3 bg-transparent border border-accent-cyan/50 text-accent-cyan rounded hover:bg-accent-cyan/10 hover:border-accent-cyan transition-all flex items-center mx-auto font-mono uppercase tracking-wider text-sm group"
+              className="px-6 sm:px-8 py-2.5 sm:py-3 bg-transparent border border-accent-cyan/50 text-accent-cyan rounded hover:bg-accent-cyan/10 hover:border-accent-cyan transition-all flex items-center mx-auto font-mono uppercase tracking-wider text-xs sm:text-sm group"
             >
               {isLoadingMore ? (
                 <>
-                  <Loader2 size={16} className="mr-2 animate-spin" /> {t('projects.loading')}
+                  <Loader2 size={14} className="mr-2 animate-spin sm:w-4 sm:h-4" /> {t('projects.loading')}
                 </>
               ) : (
                 <>
-                  <PlusCircle size={16} className="mr-2 group-hover:rotate-90 transition-transform" /> {t('projects.loadMore')}
+                  <PlusCircle size={14} className="mr-2 group-hover:rotate-90 transition-transform sm:w-4 sm:h-4" /> {t('projects.loadMore')}
                 </>
               )}
             </button>
@@ -431,8 +431,8 @@ const Projects: React.FC = () => {
             whileInView={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
           >
-            <a href="https://github.com/Tomi-012" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-gray-400 hover:text-white font-mono border-b border-transparent hover:border-accent-cyan transition-all pb-1 cursor-pointer text-xs mt-4">
-              {t('projects.viewArchive')} <ExternalLink size={12} className="ml-2" />
+            <a href="https://github.com/Tomi-012" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-gray-400 hover:text-white font-mono border-b border-transparent hover:border-accent-cyan transition-all pb-1 cursor-pointer text-[10px] sm:text-xs mt-3 sm:mt-4">
+              {t('projects.viewArchive')} <ExternalLink size={10} className="ml-2 sm:w-3 sm:h-3" />
             </a>
           </motion.div>
         </div>
