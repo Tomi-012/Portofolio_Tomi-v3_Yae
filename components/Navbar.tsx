@@ -154,7 +154,7 @@ const ScrambleText: React.FC<{ text: string; delay?: number, className?: string 
 const Navbar: React.FC = () => {
   const { language, setLanguage, t } = useLanguage();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const langDisplay = language === 'ja' ? 'JP' : language.toUpperCase();
+  const langDisplay = language === 'ja' ? '日本' : language.toUpperCase();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   
