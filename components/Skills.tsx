@@ -87,7 +87,7 @@ const Skills: React.FC = () => {
            whileInView={{ opacity: 1, y: 0 }}
            viewport={{ once: true, margin: "-50px" }}
            transition={{ duration: 0.6 }}
-           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-12"
+           className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6 mb-8 sm:mb-12"
         >
             
             <div className="lg:col-span-1 bg-gradient-to-br from-gray-900 to-black p-5 sm:p-6 md:p-8 rounded-xl border border-white/10 hover:-translate-y-2 transition-transform duration-300">
@@ -112,7 +112,7 @@ const Skills: React.FC = () => {
                 </div>
             </div>
 
-             <div className="lg:col-span-1 bg-gradient-to-br from-gray-900 to-black p-5 sm:p-6 md:p-8 rounded-xl border border-white/10 hover:-translate-y-2 transition-transform duration-300 sm:col-span-2 lg:col-span-1">
+             <div className="lg:col-span-1 bg-gradient-to-br from-gray-900 to-black p-5 sm:p-6 md:p-8 rounded-xl border border-white/10 hover:-translate-y-2 transition-transform duration-300 col-span-2 lg:col-span-1">
                 <Settings className="text-green-400 mb-3 sm:mb-4" size={32} />
                 <h3 className="text-lg sm:text-xl font-bold mb-2">{t('skills.devops.title')}</h3>
                 <p className="text-gray-400 text-xs sm:text-sm mb-3 sm:mb-4">
@@ -130,7 +130,7 @@ const Skills: React.FC = () => {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-50px" }}
-          className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
+          className="mt-8 sm:mt-12 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
         >
           {skills.map((skill) => (
             <SkillCard key={skill.name} skill={skill} />

@@ -83,38 +83,69 @@ const Hero: React.FC = () => {
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
           
+          {/* Mobile: Title + Code Block side by side */}
           <motion.div
             key={language}
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="flex items-center space-x-2 mb-4 sm:mb-6">
-              <span className="h-[1px] w-6 sm:w-8 bg-accent-cyan"></span>
-              <span className="text-accent-cyan font-mono text-xs sm:text-sm tracking-widest uppercase">{t('hero.role')}</span>
-            </div>
-            
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 sm:mb-6 leading-tight min-h-[120px] sm:min-h-[140px] md:min-h-[auto]">
-              <Typewriter 
-                text={t('hero.title.1')} 
-                delay={500} 
-                speed={50} 
-                showCursor={false} 
-              /> 
-              <br/>
-              
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-white to-accent-purple drop-shadow-[0_0_10px_rgba(124,58,237,0.5)]">
+            {/* Mobile: Role + Title with code block on the side */}
+            <div className="relative lg:block">
+              {/* Mobile Code Block - Absolute positioned beside role and title */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="absolute right-1 -top-8 block lg:hidden z-10"
+              >
+                <div className="w-32 h-32 sm:w-36 sm:h-36 bg-gradient-to-tr from-accent-purple/10 to-dark-800 backdrop-blur-xl rounded-xl border border-accent-cyan/20 flex flex-col justify-center p-2 sm:p-2.5 shadow-[0_0_30px_rgba(124,58,237,0.3)] relative overflow-hidden">
+                  {/* Electro Sigil Background */}
+                  <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+                    <svg viewBox="0 0 100 100" className="w-16 h-16 fill-accent-purple">
+                      <path d="M50 10 L60 40 L90 40 L65 60 L75 90 L50 70 L25 90 L35 60 L10 40 L40 40 Z" />
+                    </svg>
+                  </div>
+                  
+                  <div className="font-mono text-[5px] sm:text-[6px] text-accent-cyan mb-0.5 opacity-70">class Archon extends Deity {`{`}</div>
+                  <div className="font-mono text-[5px] sm:text-[6px] text-gray-300 ml-1 z-10 leading-relaxed">
+                    <span className="text-accent-purple">constructor</span>() {`{`}<br/>
+                    &nbsp;&nbsp;<span className="text-gray-500">// Initialize Ideal</span><br/>
+                    &nbsp;&nbsp;this.ideal = <span className="text-accent-gold">"Eternity"</span>;<br/>
+                    &nbsp;&nbsp;this.element = <span className="text-accent-cyan">"Electro"</span>;<br/>
+                    &nbsp;&nbsp;this.weapon = <span className="text-green-400">"Engulfing"</span>;<br/>
+                    {`}`}
+                  </div>
+                  <div className="font-mono text-[5px] sm:text-[6px] text-accent-cyan mt-0.5 opacity-70">{`}`}</div>
+                </div>
+              </motion.div>
+
+              <div className="flex items-center space-x-2 mb-4 sm:mb-6">
+                <span className="h-[1px] w-6 sm:w-8 bg-accent-cyan"></span>
+                <span className="text-accent-cyan font-mono text-xs sm:text-sm tracking-widest uppercase">{t('hero.role')}</span>
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-7xl font-bold text-white mb-0 lg:mb-6 leading-tight pr-36 sm:pr-40 lg:pr-0">
                 <Typewriter 
-                  text={t('hero.title.2')} 
-                  delay={1200} 
+                  text={t('hero.title.1')} 
+                  delay={500} 
                   speed={50} 
-                />
-              </span>
-            </h1>
-            
-            <div className="text-gray-400 text-base sm:text-lg mb-6 sm:mb-8 max-w-lg leading-relaxed min-h-[80px] sm:min-h-[100px] md:min-h-[80px]">
+                  showCursor={false} 
+                /> 
+                <br/>
+                
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-white to-accent-purple drop-shadow-[0_0_10px_rgba(124,58,237,0.5)]">
+                  <Typewriter 
+                    text={t('hero.title.2')} 
+                    delay={1200} 
+                    speed={50} 
+                  />
+                </span>
+              </h1>
+            </div>
+            <div className="text-gray-400 text-sm sm:text-base lg:text-lg mb-5 sm:mb-6 lg:mb-8 max-w-lg leading-relaxed mt-4 lg:mt-0">
               <Typewriter 
                 text={t('hero.desc')} 
                 delay={2500} 
@@ -172,6 +203,7 @@ const Hero: React.FC = () => {
             </motion.div>
           </motion.div>
 
+          {/* Desktop Code Block - Only visible on desktop */}
           <motion.div
              initial={{ opacity: 0, scale: 0.8 }}
              animate={{ opacity: 1, scale: 1 }}
