@@ -11,7 +11,7 @@ const Footer: React.FC = () => {
     { icon: Instagram, href: "https://www.instagram.com/_ilham_bustomi_/?hl=id", label: "Instagram" },
     { icon: Facebook, href: "https://www.facebook.com/ilham.bustomi.581", label: "Facebook" },
     { icon: MessageCircle, href: "https://wa.me/6285123607725", label: "WhatsApp" },
-    { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
+    { icon: Twitter, href: "https://x.com/3150Ilham22579", label: "Twitter" },
     { icon: Mail, href: "mailto:contact@example.com", label: "Email" },
   ];
 
