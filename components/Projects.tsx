@@ -239,7 +239,7 @@ const Projects: React.FC = () => {
         ? "Versi kedua dari website Shiraori Joki dengan desain dan fitur yang ditingkatkan untuk layanan akun game."
         : "Second version of Shiraori Joki website with improved design and features for game account services.",
       tech: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
-      link: "https://web-shiraori-joki-v2.vercel.app/#testimoni",
+      link: "https://web-shiraori-joki-v2.vercel.app/",
       github: "https://github.com/Tomi-012",
       image: "/img/web-jasa-joki-v2.png"
     },
