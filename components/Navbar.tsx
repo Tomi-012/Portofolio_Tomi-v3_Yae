@@ -154,6 +154,7 @@ const ScrambleText: React.FC<{ text: string; delay?: number, className?: string 
 const Navbar: React.FC = () => {
   const { language, setLanguage, t } = useLanguage();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const langDisplay = language === 'ja' ? 'JP' : language.toUpperCase();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   
@@ -439,7 +440,7 @@ const Navbar: React.FC = () => {
                   className="flex items-center space-x-2 font-mono text-sm border border-white/10 rounded-lg hover:border-accent-cyan/50 hover:shadow-[0_0_10px_rgba(192,132,252,0.3)] transition-all px-3 py-2 bg-dark-800/80 backdrop-blur-md"
                 >
                   <Globe size={14} className="text-gray-400" />
-                  <span className="text-accent-cyan font-bold">{language.toUpperCase()}</span>
+                  <span className="text-accent-cyan font-bold">{langDisplay}</span>
                 </button>
 
                 {/* Dropdown Menu */}
@@ -464,7 +465,7 @@ const Navbar: React.FC = () => {
                               : 'text-gray-400 hover:text-white hover:bg-white/5'
                           }`}
                         >
-                          🇮🇩 Indonesian
+                          Indonesia
                         </button>
                         <button
                           onClick={() => {
@@ -477,7 +478,7 @@ const Navbar: React.FC = () => {
                               : 'text-gray-400 hover:text-white hover:bg-white/5'
                           }`}
                         >
-                          🇬🇧 English
+                          English
                         </button>
                         <button
                           onClick={() => {
@@ -490,7 +491,7 @@ const Navbar: React.FC = () => {
                               : 'text-gray-400 hover:text-white hover:bg-white/5'
                           }`}
                         >
-                          🇯🇵 日本語
+                          日本語
                         </button>
                       </div>
                     </motion.div>
@@ -506,10 +507,10 @@ const Navbar: React.FC = () => {
                <button
                  onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                  className="flex items-center space-x-2 font-mono text-sm border border-white/10 rounded-lg hover:border-accent-cyan/50 px-3 py-2 bg-dark-800/80 backdrop-blur-md"
-               >
-                 <Globe size={14} className="text-gray-400" />
-                 <span className="text-accent-cyan font-bold">{language.toUpperCase()}</span>
-               </button>
+                >
+                  <Globe size={14} className="text-gray-400" />
+                  <span className="text-accent-cyan font-bold">{langDisplay}</span>
+                </button>
 
                {/* Mobile Dropdown Menu */}
                <AnimatePresence>
