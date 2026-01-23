@@ -373,7 +373,7 @@ const Projects: React.FC = () => {
       github: "https://github.com/Tomi-012",
       image: "/img/parfume_lux.png",
       year: "2025",
-      isTeam: false
+      isTeam: true
     },
     {
       id: 13,
