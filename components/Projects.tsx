@@ -362,6 +362,21 @@ const Projects: React.FC = () => {
     },
     {
       id: 12,
+      title: "Parfume Lux",
+      description: getDescription(
+        "Website toko online parfum dengan desain elegan dan fitur katalog produk yang lengkap.",
+        "Online perfume shop website with elegant design and complete product catalog features.",
+        "エレガントなデザインと完全な製品カタログ機能を備えたオンライン香水ショップのウェブサイト。"
+      ),
+      tech: ["PHP", "MySQL", "Tailwind CSS", "JavaScript"],
+      link: "https://parfume-lux.masrori.my.id/",
+      github: "https://github.com/Tomi-012",
+      image: "/img/parfume_lux.png",
+      year: "2025",
+      isTeam: false
+    },
+    {
+      id: 13,
       title: "Website PT.Cipta Hospital",
       description: getDescription(
         "Saya membuat website ini untuk mempromosikan PT. Cipta Hospital, dalam hal layanan, dll. dan ini untuk menyelesaikan project tugas kuliah.",
@@ -376,7 +391,7 @@ const Projects: React.FC = () => {
       isTeam: false
     },
     {
-      id: 13,
+      id: 14,
       title: "Login Register",
       description: getDescription(
         "Implementasi antarmuka Login & Register yang responsif.",
