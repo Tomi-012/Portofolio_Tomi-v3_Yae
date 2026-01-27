@@ -210,7 +210,7 @@ const Navbar: React.FC = () => {
   
   // Initialize audio on mount
   useEffect(() => {
-    araAraAudioRef.current = new Audio('/public/yae-miko-ara-ara.mp3');
+    araAraAudioRef.current = new Audio('/yae-miko-ara-ara.mp3');
     araAraAudioRef.current.volume = 0.5;
   }, []);
   
