@@ -12,7 +12,7 @@ const FlickeringBackground: React.FC<FlickeringBackgroundProps> = ({
   squareSize = 40,
   gridGap = 1,
   flickerChance = 0.005,
-  color = '#7c3aed', // Default to Purple
+  color = '#f472b6', // Default to Sakura Pink
   maxOpacity = 0.3,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -78,7 +78,7 @@ const FlickeringBackground: React.FC<FlickeringBackgroundProps> = ({
       });
       
       // Draw Grid Lines (subtle static grid)
-      ctx.strokeStyle = '#18022e'; // Deep Inazuma Purple for grid lines
+      ctx.strokeStyle = '#1a1020'; // Dark Plum for grid lines
       ctx.lineWidth = 1;
       
       // Vertical
@@ -138,8 +138,8 @@ const FlickeringBackground: React.FC<FlickeringBackgroundProps> = ({
     <div ref={containerRef} className="fixed inset-0 z-0 pointer-events-none">
       <canvas ref={canvasRef} className="w-full h-full" />
       {/* Vignette Overlay for depth */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#090014] opacity-90"></div>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_#090014_100%)] opacity-80"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0f0a14] opacity-90"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_#0f0a14_100%)] opacity-80"></div>
     </div>
   );
 };

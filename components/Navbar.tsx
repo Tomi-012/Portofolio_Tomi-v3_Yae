@@ -1,90 +1,120 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, Terminal, Zap, Globe, Sparkles, Code, Cpu, Command, Hash, Laptop } from 'lucide-react';
+import { Menu, X, Terminal, Sparkles, Globe, Code, Cpu, Command, Hash, Laptop } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 
-// --- Raiden Shogun Chibi Component ---
-const RaidenChibi: React.FC<{ isFixing: boolean }> = ({ isFixing }) => {
+// --- Yae Miko Chibi Component ---
+const YaeMikoChibi: React.FC<{ isFixing: boolean }> = ({ isFixing }) => {
   return (
     <div className="relative w-16 h-16 flex items-center justify-center -mt-4">
-      {/* Electro Chakra (Ring Behind) */}
+      {/* Sakura Petals Ring */}
       <motion.div
         animate={{ rotate: 360 }}
-        transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-        className={`absolute w-14 h-14 border-[3px] border-dashed rounded-full ${isFixing ? 'border-accent-gold shadow-[0_0_20px_#fbbf24] scale-110' : 'border-accent-purple/60'} opacity-80 flex items-center justify-center`}
+        transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+        className={`absolute w-14 h-14 border-[3px] border-dashed rounded-full ${isFixing ? 'border-accent-gold shadow-[0_0_20px_#fcd34d] scale-110' : 'border-accent-cyan/60'} opacity-80 flex items-center justify-center`}
       >
-        {/* Magatama beads on ring */}
-        {[0, 120, 240].map((deg) => (
-            <div key={deg} className="absolute w-2 h-2 bg-accent-cyan rounded-full shadow-[0_0_5px_#c084fc]" style={{ transform: `rotate(${deg}deg) translate(26px)` }} />
+        {/* Sakura petals on ring */}
+        {[0, 72, 144, 216, 288].map((deg) => (
+            <div key={deg} className="absolute w-2 h-2 bg-accent-cyan rounded-full shadow-[0_0_5px_#f472b6]" style={{ transform: `rotate(${deg}deg) translate(26px)` }} />
         ))}
       </motion.div>
 
-      {/* Character Body (SVG) */}
+      {/* Character Body (SVG) - Yae Miko */}
       <motion.svg
         viewBox="0 0 100 100"
-        className="w-12 h-12 relative z-10 drop-shadow-[0_0_5px_rgba(124,58,237,0.5)]"
+        className="w-12 h-12 relative z-10 drop-shadow-[0_0_5px_rgba(244,114,182,0.5)]"
         animate={isFixing ? { y: [0, -8, 0], scale: 1.1 } : { y: [0, -4, 0] }}
         transition={isFixing ? { duration: 0.3, repeat: Infinity } : { duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
       >
         <defs>
-            <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style={{stopColor:'#5b21b6', stopOpacity:1}} />
-                <stop offset="100%" style={{stopColor:'#4c1d95', stopOpacity:1}} />
+            <linearGradient id="hairGradYae" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style={{stopColor:'#fce7f3', stopOpacity:1}} />
+                <stop offset="100%" style={{stopColor:'#f9a8d4', stopOpacity:1}} />
+            </linearGradient>
+            <linearGradient id="earGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style={{stopColor:'#fce7f3', stopOpacity:1}} />
+                <stop offset="70%" style={{stopColor:'#f472b6', stopOpacity:1}} />
             </linearGradient>
         </defs>
 
-        {/* Hair Back Braid */}
-        <path d="M30,30 Q50,10 70,30 L80,90 Q50,105 20,90 Z" fill="url(#hairGrad)" />
+        {/* Fox Ears */}
+        <path d="M20,35 L30,10 L40,30 Z" fill="url(#earGrad)" />
+        <path d="M60,30 L70,10 L80,35 Z" fill="url(#earGrad)" />
+        <path d="M25,30 L30,15 L35,28 Z" fill="#fce7f3" opacity="0.6" />
+        <path d="M65,28 L70,15 L75,30 Z" fill="#fce7f3" opacity="0.6" />
         
-        {/* Kimono Body */}
-        <path d="M25,60 L75,60 L85,100 L15,100 Z" fill="#6d28d9" />
-        <path d="M25,60 L50,85 L75,60" fill="none" stroke="#e9d5ff" strokeWidth="2" />
+        {/* Hair Back */}
+        <path d="M25,40 Q50,20 75,40 L80,95 Q50,105 20,95 Z" fill="url(#hairGradYae)" />
         
-        {/* Obi (Belt) & Emblem */}
-        <rect x="35" y="75" width="30" height="10" fill="#4c1d95" />
-        <circle cx="50" cy="80" r="4" fill="#fbbf24" stroke="#b45309" strokeWidth="1" /> 
+        {/* Miko Outfit Body */}
+        <path d="M25,60 L75,60 L85,100 L15,100 Z" fill="#fce7f3" />
+        <path d="M25,60 L50,80 L75,60" fill="none" stroke="#f472b6" strokeWidth="2" />
+        
+        {/* Obi (Belt) with Kitsune emblem */}
+        <rect x="30" y="75" width="40" height="12" fill="#a855f7" />
+        <circle cx="50" cy="81" r="5" fill="#fcd34d" stroke="#f59e0b" strokeWidth="1" />
+        <path d="M47,81 L50,78 L53,81 L50,84 Z" fill="#a855f7" />
 
         {/* Head */}
-        <circle cx="50" cy="40" r="24" fill="#fce7f3" />
+        <circle cx="50" cy="42" r="22" fill="#fef3c7" />
         
-        {/* Hair Bangs */}
-        <path d="M26,40 Q26,15 50,15 Q74,15 74,40 L74,55 Q50,45 26,55 Z" fill="#5b21b6" />
+        {/* Hair Bangs - Pink gradient */}
+        <path d="M28,42 Q28,22 50,20 Q72,22 72,42 L72,50 Q50,42 28,50 Z" fill="#f9a8d4" />
+        <path d="M35,35 Q40,28 45,35" fill="#fce7f3" opacity="0.5" />
+        <path d="M55,35 Q60,28 65,35" fill="#fce7f3" opacity="0.5" />
         
-        {/* Hair Accessories */}
-        <rect x="70" y="25" width="12" height="6" rx="2" fill="#fbbf24" transform="rotate(-15 70 25)" />
-        <circle cx="78" cy="45" r="3" fill="#c084fc" />
+        {/* Hair Accessories - Kitsune ornaments */}
+        <circle cx="30" cy="35" r="4" fill="#fcd34d" />
+        <circle cx="70" cy="35" r="4" fill="#fcd34d" />
 
-        {/* Eyes */}
-        <circle cx="42" cy="43" r="3.5" fill={isFixing ? "#fbbf24" : "#7c3aed"} className={isFixing ? "animate-pulse" : ""} />
-        <circle cx="58" cy="43" r="3.5" fill={isFixing ? "#fbbf24" : "#7c3aed"} className={isFixing ? "animate-pulse" : ""} />
+        {/* Eyes - Purple/Pink */}
+        <ellipse cx="42" cy="44" rx="3" ry="4" fill={isFixing ? "#fcd34d" : "#a855f7"} className={isFixing ? "animate-pulse" : ""} />
+        <ellipse cx="58" cy="44" rx="3" ry="4" fill={isFixing ? "#fcd34d" : "#a855f7"} className={isFixing ? "animate-pulse" : ""} />
+        <circle cx="43" cy="43" r="1" fill="white" />
+        <circle cx="59" cy="43" r="1" fill="white" />
         
-        {/* Expression */}
+        {/* Expression - Mischievous smile */}
         {isFixing ? (
-             <path d="M45,52 Q50,48 55,52" fill="none" stroke="#7f1d1d" strokeWidth="1.5" />
+             <path d="M44,52 Q50,56 56,52" fill="none" stroke="#ec4899" strokeWidth="1.5" />
         ) : (
-             <path d="M47,52 Q50,54 53,52" fill="none" stroke="#7f1d1d" strokeWidth="1.5" />
+             <path d="M45,51 Q50,54 55,51" fill="none" stroke="#ec4899" strokeWidth="1.5" />
         )}
+        
+        {/* Beauty mark */}
+        <circle cx="38" cy="48" r="0.8" fill="#a855f7" />
 
       </motion.svg>
 
-      {/* Sword (Musou Isshin) - Appears only when fixing */}
+      {/* Kitsune Magic - Appears only when fixing */}
       <AnimatePresence>
         {isFixing && (
           <motion.div
             initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1, rotate: [0, 45, 0, -45, 0] }}
+            animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute -right-6 -top-4 z-20"
+            className="absolute -right-4 -top-2 z-20"
           >
-            {/* Sword Blade */}
-            <div className="w-2 h-16 bg-gradient-to-t from-accent-purple to-white rounded-t-full shadow-[0_0_15px_#c084fc] relative overflow-hidden">
-                <div className="absolute inset-0 bg-white/50 animate-pulse"></div>
-            </div>
-            {/* Sword Handle */}
-            <div className="w-4 h-1 bg-accent-gold mt-[1px] -ml-1"></div>
-            <div className="w-2 h-4 bg-black/80 mt-0"></div>
+            {/* Sakura Burst Effect */}
+            <motion.div
+              animate={{ rotate: 360, scale: [1, 1.2, 1] }}
+              transition={{ duration: 1, repeat: Infinity }}
+              className="w-10 h-10 relative"
+            >
+              {[0, 72, 144, 216, 288].map((deg, i) => (
+                <motion.div
+                  key={deg}
+                  animate={{ opacity: [0.5, 1, 0.5], scale: [0.8, 1.2, 0.8] }}
+                  transition={{ duration: 0.5, repeat: Infinity, delay: i * 0.1 }}
+                  className="absolute w-3 h-3 bg-accent-cyan rounded-full shadow-[0_0_10px_#f472b6]"
+                  style={{ 
+                    transform: `rotate(${deg}deg) translate(15px)`,
+                    transformOrigin: 'center'
+                  }}
+                />
+              ))}
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -94,7 +124,7 @@ const RaidenChibi: React.FC<{ isFixing: boolean }> = ({ isFixing }) => {
 
 // --- Helper untuk Teks Rusak (Glitch) ---
 const GlitchText: React.FC<{ text: string }> = ({ text }) => {
-  const chars = '⚡↯∿⌁⋆★✧✦ERROR';
+  const chars = '✿❀❁✾🌸SAKURA';
   const [display, setDisplay] = useState(text);
 
   useEffect(() => {
@@ -174,6 +204,25 @@ const Navbar: React.FC = () => {
   const [currentIconIndex, setCurrentIconIndex] = useState(0);
   
   const navRef = useRef<HTMLElement>(null);
+  
+  // Audio ref untuk suara Yae Miko
+  const araAraAudioRef = useRef<HTMLAudioElement | null>(null);
+  
+  // Initialize audio on mount
+  useEffect(() => {
+    araAraAudioRef.current = new Audio('/public/yae-miko-ara-ara.mp3');
+    araAraAudioRef.current.volume = 0.5;
+  }, []);
+  
+  // Function untuk play suara
+  const playAraAra = () => {
+    if (araAraAudioRef.current) {
+      araAraAudioRef.current.currentTime = 0;
+      araAraAudioRef.current.play().catch(() => {
+        // Ignore autoplay errors
+      });
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -214,6 +263,9 @@ const Navbar: React.FC = () => {
   const handleClick = (e: React.MouseEvent<HTMLElement>, href: string, index: number, isRoute: boolean = false) => {
     e.preventDefault();
     setIsOpen(false);
+    
+    // Play Yae Miko "Ara ara~" sound
+    playAraAra();
     
     const targetRect = e.currentTarget.getBoundingClientRect();
     const navRect = navRef.current?.getBoundingClientRect();
@@ -278,7 +330,7 @@ const Navbar: React.FC = () => {
       onMouseMove={handleMouseMove}
       className={`fixed top-0 w-full z-50 transition-all duration-500 border-b border-transparent ${scrolled ? 'bg-dark-900/90 backdrop-blur-xl border-accent-purple/20 shadow-[0_10px_30px_-10px_rgba(124,58,237,0.2)]' : 'bg-transparent'}`}
     >
-      {/* --- Raiden Shogun Character (Replacing Bot) --- */}
+      {/* --- Yae Miko Character --- */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-visible">
         <motion.div
             className="absolute -bottom-1 flex flex-col items-center z-30"
@@ -309,34 +361,34 @@ const Navbar: React.FC = () => {
                     }}
                     className={`absolute bottom-full mb-4 left-1/2 -translate-x-1/2 border px-3 py-1 rounded-t-xl rounded-br-xl whitespace-nowrap shadow-lg z-40 text-[10px] font-bold ${fixingIndex !== null ? 'bg-dark-800 border-accent-gold text-accent-gold' : 'bg-dark-800 border-accent-cyan/50 text-accent-cyan'}`}
                 >
-                    {fixingIndex !== null ? "INAZUMA SHINES ETERNAL!" : "Eternity..."}
+                    {fixingIndex !== null ? "Ara ara~ ✿" : "Ufu fu~"}
                 </motion.div>
 
                 <div className="relative">
-                     {/* Lightning Effects when fixing */}
+                     {/* Sakura Effects when fixing */}
                      {fixingIndex !== null && (
                         <motion.div 
-                            animate={{ opacity: [0, 1, 0, 1], scale: [1, 2, 0.8, 1.5], rotate: [0, 45, -45, 0] }}
-                            transition={{ repeat: Infinity, duration: 0.1 }}
-                            className="absolute -top-12 -right-10 text-accent-cyan z-50 drop-shadow-[0_0_15px_rgba(192,132,252,0.8)]"
+                            animate={{ opacity: [0, 1, 0, 1], scale: [1, 1.5, 0.8, 1.2], rotate: [0, 180, 360] }}
+                            transition={{ repeat: Infinity, duration: 0.5 }}
+                            className="absolute -top-10 -right-8 text-accent-cyan z-50 drop-shadow-[0_0_15px_rgba(244,114,182,0.8)]"
                         >
-                            <Zap size={40} fill="currentColor"/>
+                            <Sparkles size={36} fill="currentColor"/>
                         </motion.div>
                      )}
                     
-                    {/* The Raiden Character */}
-                    <RaidenChibi isFixing={fixingIndex !== null} />
+                    {/* The Yae Miko Character */}
+                    <YaeMikoChibi isFixing={fixingIndex !== null} />
                 </div>
             </div>
         </motion.div>
       </div>
 
-      {/* Decorative Top Line - Electro Gradient */}
+      {/* Decorative Top Line - Sakura Gradient */}
       <motion.div 
         initial={{ width: "0%" }}
         animate={{ width: "100%" }}
         transition={{ duration: 1.5, ease: "circOut" }}
-        className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-transparent via-accent-purple to-transparent shadow-[0_0_15px_#7c3aed]"
+        className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-transparent via-accent-cyan to-transparent shadow-[0_0_15px_#f472b6]"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -414,11 +466,11 @@ const Navbar: React.FC = () => {
                     ) : (
                         <>
                             <span className={`${hoveredLinkIndex === index ? 'text-accent-cyan' : 'text-accent-purple'} mr-1 inline-block w-4 text-center transition-all duration-300`}>
-                            {hoveredLinkIndex === index ? '⚡' : '<'}
+                    {hoveredLinkIndex === index ? '✿' : '<'}
                             </span>
                             {item.name}
                             <span className={`${hoveredLinkIndex === index ? 'text-accent-cyan' : 'text-accent-purple'} ml-1 inline-block w-6 text-center transition-all duration-300`}>
-                            {hoveredLinkIndex === index ? '⚡' : '>'}
+                            {hoveredLinkIndex === index ? '✿' : '>'}
                             </span>
                         </>
                     )}

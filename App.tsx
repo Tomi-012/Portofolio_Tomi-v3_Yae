@@ -34,7 +34,7 @@ const App: React.FC = () => {
             squareSize={50} 
             gridGap={2} 
             flickerChance={0.01} 
-            color="#c084fc"
+            color="#f472b6"
             maxOpacity={0.15}
           />
           

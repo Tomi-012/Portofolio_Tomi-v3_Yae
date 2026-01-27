@@ -7,34 +7,34 @@ interface LoadingScreenProps {
 }
 
 const loadingTexts = [
-  "INITIALIZING KERNEL...",
-  "LOADING ASSETS...",
-  "DECRYPTING DATA...",
-  "ESTABLISHING SECURE CONNECTION...",
-  "SYSTEM READY."
+  "INITIALIZING SHRINE...",
+  "LOADING KITSUNE MAGIC...",
+  "CHANNELING SAKURA ENERGY...",
+  "ESTABLISHING DIVINE CONNECTION...",
+  "GUUJI READY."
 ];
 
 const terminalMessages = [
-  "handshake completed with 256-bit key",
-  "fetching registry signatures",
-  "verifying integrity of modules",
-  "spawning worker thread",
-  "syncing time with ntp.pool.org",
-  "route added via gateway",
-  "entropy pool warmed",
-  "writing session token",
-  "updating threat signatures",
-  "allocating secure buffer",
-  "GPU pipeline primed",
-  "audit trail appended",
-  "running health checks",
+  "kitsune blessing activated",
+  "fetching sakura signatures",
+  "verifying shrine integrity",
+  "spawning fox spirit thread",
+  "syncing with Grand Narukami Shrine",
+  "divine route established",
+  "electro pool warmed",
+  "writing sacred token",
+  "updating kitsune signatures",
+  "allocating divine buffer",
+  "sakura pipeline primed",
+  "shrine trail appended",
+  "running blessing checks",
   "mirror sync finished",
-  "compressing asset bundle",
-  "checksum verified",
+  "compressing light novel bundle",
+  "checksum verified by Guuji",
 ];
 
-const logHosts = ["node-01", "edge-gw", "db-core", "auth-svc", "cache-02"];
-const logLevels = ["INFO", "DEBUG", "TRACE", "NOTICE"];
+const logHosts = ["shrine-01", "kitsune-gw", "sakura-core", "miko-svc", "fox-02"];
+const logLevels = ["BLESSING", "DIVINE", "SAKURA", "KITSUNE"];
 
 const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
@@ -102,17 +102,17 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
       exit={{ y: "-100%", transition: { duration: 0.8, ease: "easeInOut" } }}
     >
       {/* Background Grid faint effect */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,240,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,240,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(244,114,182,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(244,114,182,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
       {/* Animated terminal text backdrop */}
       <div className={`absolute inset-0 pointer-events-none overflow-hidden transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`}>
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/60 to-black"></div>
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(16,185,129,0.05)_1px,transparent_1px)] bg-[size:100%_24px] mix-blend-screen opacity-15"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(244,114,182,0.05)_1px,transparent_1px)] bg-[size:100%_24px] mix-blend-screen opacity-15"></div>
         <div className="absolute inset-0 flex justify-start">
           <div className="relative w-full max-w-3xl h-full px-4 sm:px-10 py-10">
             <div className="absolute inset-0 overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-b from-black via-black/30 to-black pointer-events-none" />
               <div className="absolute inset-0 bg-gradient-to-r from-black via-black/10 to-transparent pointer-events-none" />
-                <div className="absolute inset-0 flex flex-col justify-end gap-[6px] text-[11px] sm:text-xs leading-5 text-green-400/55 drop-shadow-[0_0_4px_rgba(34,197,94,0.2)]">
+                <div className="absolute inset-0 flex flex-col justify-end gap-[6px] text-[11px] sm:text-xs leading-5 text-pink-400/55 drop-shadow-[0_0_4px_rgba(244,114,182,0.2)]">
                 {terminalLines.slice(-60).map((line) => (
                   <div key={line} className="whitespace-nowrap opacity-80">
                     {line}
@@ -144,7 +144,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
 
         {/* Terminal Text Area */}
         <div className="h-8 mb-4 flex items-center justify-start space-x-2 text-sm md:text-base">
-            <span className="text-accent-purple">root@dev:~$</span>
+            <span className="text-accent-purple">guuji@shrine:~$</span>
             <span className="text-accent-cyan">
                 {loadingTexts[textIndex]}
                 <span className="animate-blink">_</span>
@@ -154,7 +154,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         {/* Progress Bar Container */}
         <div className="w-full h-2 bg-gray-900 rounded-full overflow-hidden border border-white/10 relative">
           <motion.div 
-            className="h-full bg-accent-cyan shadow-[0_0_15px_rgba(0,240,255,0.5)]"
+            className="h-full bg-accent-cyan shadow-[0_0_15px_rgba(244,114,182,0.5)]"
             initial={{ width: "0%" }}
             animate={{ width: `${progress}%` }}
           />
@@ -176,8 +176,8 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         </div>
 
         {/* Decorative Binary/Hex Stream at bottom */}
-        <div className="absolute bottom-[-100px] left-0 w-full text-[10px] text-green-900/40 text-center select-none pointer-events-none break-all p-4">
-             0F 2A 4C 99 1B ... SYSTEM BOOT SEQUENCE ... 00 11 01
+        <div className="absolute bottom-[-100px] left-0 w-full text-[10px] text-pink-900/40 text-center select-none pointer-events-none break-all p-4">
+             ✿ 桜 ✿ ... KITSUNE SHRINE SEQUENCE ... ✿ 狐 ✿
         </div>
       </div>
     </motion.div>

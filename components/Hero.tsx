@@ -50,7 +50,7 @@ const Typewriter: React.FC<{
     <span className={className}>
       {displayedText}
       {showCursor && (!isDone || keepCursor) && (
-        <span className="animate-pulse ml-1 inline-block bg-accent-cyan w-[2px] h-[1em] align-middle shadow-[0_0_8px_rgba(192,132,252,0.8)]"></span>
+        <span className="animate-pulse ml-1 inline-block bg-accent-cyan w-[2px] h-[1em] align-middle shadow-[0_0_8px_rgba(244,114,182,0.8)]"></span>
       )}
     </span>
   );
@@ -101,21 +101,21 @@ const Hero: React.FC = () => {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="absolute right-1 -top-8 block lg:hidden z-10"
               >
-                <div className="w-32 h-32 sm:w-36 sm:h-36 bg-gradient-to-tr from-accent-purple/10 to-dark-800 backdrop-blur-xl rounded-xl border border-accent-cyan/20 flex flex-col justify-center p-2 sm:p-2.5 shadow-[0_0_30px_rgba(124,58,237,0.3)] relative overflow-hidden">
-                  {/* Electro Sigil Background */}
+                <div className="w-32 h-32 sm:w-36 sm:h-36 bg-gradient-to-tr from-accent-purple/10 to-dark-800 backdrop-blur-xl rounded-xl border border-accent-cyan/20 flex flex-col justify-center p-2 sm:p-2.5 shadow-[0_0_30px_rgba(244,114,182,0.3)] relative overflow-hidden">
+                  {/* Kitsune Sigil Background */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
-                    <svg viewBox="0 0 100 100" className="w-16 h-16 fill-accent-purple">
-                      <path d="M50 10 L60 40 L90 40 L65 60 L75 90 L50 70 L25 90 L35 60 L10 40 L40 40 Z" />
+                    <svg viewBox="0 0 100 100" className="w-16 h-16 fill-accent-cyan">
+                      <path d="M50 15 C30 15 20 35 20 50 C20 70 35 85 50 85 C65 85 80 70 80 50 C80 35 70 15 50 15 M35 40 L50 25 L65 40 M40 55 Q50 65 60 55" />
                     </svg>
                   </div>
                   
-                  <div className="font-mono text-[5px] sm:text-[6px] text-accent-cyan mb-0.5 opacity-70">class Archon extends Deity {`{`}</div>
+                  <div className="font-mono text-[5px] sm:text-[6px] text-accent-cyan mb-0.5 opacity-70">class Kitsune extends Shrine {`{`}</div>
                    <div className="font-mono text-[5px] sm:text-[6px] text-gray-300 ml-1 z-10 leading-relaxed">
                     <span className="text-accent-purple">constructor</span>() {`{`}<br/>
-                    &nbsp;&nbsp;<span className="text-gray-500">{/* Initialize Ideal */}</span><br/>
-                    &nbsp;&nbsp;this.ideal = <span className="text-accent-gold">"Eternity"</span>;<br/>
+                    &nbsp;&nbsp;<span className="text-gray-500">{/* Initialize Miko */}</span><br/>
+                    &nbsp;&nbsp;this.title = <span className="text-accent-gold">"Guuji"</span>;<br/>
                     &nbsp;&nbsp;this.element = <span className="text-accent-cyan">"Electro"</span>;<br/>
-                    &nbsp;&nbsp;this.weapon = <span className="text-green-400">"Engulfing"</span>;<br/>
+                    &nbsp;&nbsp;this.nature = <span className="text-green-400">"Kitsune"</span>;<br/>
                     {`}`}
                   </div>
                   <div className="font-mono text-[5px] sm:text-[6px] text-accent-cyan mt-0.5 opacity-70">{`}`}</div>
@@ -136,7 +136,7 @@ const Hero: React.FC = () => {
                 /> 
                 <br/>
                 
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-white to-accent-purple drop-shadow-[0_0_10px_rgba(124,58,237,0.5)]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-white to-accent-purple drop-shadow-[0_0_10px_rgba(244,114,182,0.5)]">
                   <Typewriter 
                     text={t('hero.title.2')} 
                     delay={1200} 
@@ -164,7 +164,7 @@ const Hero: React.FC = () => {
             >
               <button 
                 onClick={handleScrollToProjects}
-                className="group relative px-4 sm:px-6 py-2.5 sm:py-3 bg-white text-black text-sm sm:text-base font-bold rounded-none overflow-hidden hover:bg-accent-cyan transition-colors duration-300 flex items-center justify-center cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_20px_rgba(192,132,252,0.6)]"
+                className="group relative px-4 sm:px-6 py-2.5 sm:py-3 bg-white text-black text-sm sm:text-base font-bold rounded-none overflow-hidden hover:bg-accent-cyan transition-colors duration-300 flex items-center justify-center cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_20px_rgba(244,114,182,0.6)]"
               >
                  <span className="relative z-10 flex items-center">
                    {t('hero.cta.projects')} <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform sm:w-[18px] sm:h-[18px]" />
@@ -210,42 +210,42 @@ const Hero: React.FC = () => {
              transition={{ duration: 0.8, delay: 0.2 }}
              className="relative hidden lg:block"
           >
-            {/* Abstract Decorative Element - Raiden Theme (Electro Mitsudomoe-ish) */}
+            {/* Abstract Decorative Element - Yae Miko Theme (Sakura/Kitsune) */}
             <div className="relative w-full aspect-square max-w-[500px] mx-auto">
                 {/* Outer Ring */}
-                <div className="absolute inset-0 border-[2px] border-accent-cyan/30 rounded-full animate-[spin_20s_linear_infinite] shadow-[0_0_30px_rgba(124,58,237,0.2)]"></div>
+                <div className="absolute inset-0 border-[2px] border-accent-cyan/30 rounded-full animate-[spin_20s_linear_infinite] shadow-[0_0_30px_rgba(244,114,182,0.2)]"></div>
                 
                 {/* Inner Ring with offset */}
                 <div className="absolute inset-8 border border-accent-purple/50 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
 
-                {/* Rotating Magatama-like shapes */}
+                {/* Rotating Sakura-like shapes */}
                 <motion.div 
                     animate={{ rotate: 360 }} 
                     transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
                     className="absolute inset-0"
                 >
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4 w-8 h-8 bg-accent-purple rounded-full blur-xl opacity-50"></div>
-                    <div className="absolute bottom-0 right-10 w-8 h-8 bg-accent-cyan rounded-full blur-xl opacity-50"></div>
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4 w-8 h-8 bg-accent-cyan rounded-full blur-xl opacity-50"></div>
+                    <div className="absolute bottom-0 right-10 w-8 h-8 bg-accent-purple rounded-full blur-xl opacity-50"></div>
                     <div className="absolute bottom-0 left-10 w-8 h-8 bg-accent-cyan rounded-full blur-xl opacity-50"></div>
                 </motion.div>
 
                 {/* Center Code Block */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-72 h-72 bg-gradient-to-tr from-accent-purple/10 to-dark-800 backdrop-blur-xl rounded-2xl border border-accent-cyan/20 flex flex-col items-center justify-center p-8 shadow-[0_0_50px_rgba(124,58,237,0.3)] hover:scale-105 transition-transform duration-500 group">
-                         {/* Electro Sigil Background */}
+                    <div className="w-72 h-72 bg-gradient-to-tr from-accent-purple/10 to-dark-800 backdrop-blur-xl rounded-2xl border border-accent-cyan/20 flex flex-col items-center justify-center p-8 shadow-[0_0_50px_rgba(244,114,182,0.3)] hover:scale-105 transition-transform duration-500 group">
+                         {/* Kitsune Sigil Background */}
                         <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
-                             <svg viewBox="0 0 100 100" className="w-48 h-48 fill-accent-purple">
-                                <path d="M50 10 L60 40 L90 40 L65 60 L75 90 L50 70 L25 90 L35 60 L10 40 L40 40 Z" />
+                             <svg viewBox="0 0 100 100" className="w-48 h-48 fill-accent-cyan">
+                                <path d="M50 15 C30 15 20 35 20 50 C20 70 35 85 50 85 C65 85 80 70 80 50 C80 35 70 15 50 15 M35 40 L50 25 L65 40 M40 55 Q50 65 60 55" />
                              </svg>
                         </div>
 
-                        <div className="font-mono text-xs text-accent-cyan mb-2 self-start opacity-70">class Archon extends Deity {`{`}</div>
+                        <div className="font-mono text-xs text-accent-cyan mb-2 self-start opacity-70">class Kitsune extends Shrine {`{`}</div>
                         <div className="font-mono text-sm text-gray-300 self-start ml-4 z-10">
                            <span className="text-accent-purple">constructor</span>() {`{`}<br/>
-                           &nbsp;&nbsp;<span className="text-gray-500">{/* Initialize Ideal */}</span><br/>
-                           &nbsp;&nbsp;this.ideal = <span className="text-accent-gold">"Eternity"</span>;<br/>
+                           &nbsp;&nbsp;<span className="text-gray-500">{/* Initialize Miko */}</span><br/>
+                           &nbsp;&nbsp;this.title = <span className="text-accent-gold">"Guuji Yae"</span>;<br/>
                            &nbsp;&nbsp;this.element = <span className="text-accent-cyan">"Electro"</span>;<br/>
-                           &nbsp;&nbsp;this.weapon = <span className="text-green-400">"Engulfing Lightning"</span>;<br/>
+                           &nbsp;&nbsp;this.nature = <span className="text-green-400">"Kitsune Saiguu"</span>;<br/>
                            {`}`}
                         </div>
                         <div className="font-mono text-xs text-accent-cyan mt-2 self-start opacity-70">{`}`}</div>

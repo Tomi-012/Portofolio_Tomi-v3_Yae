@@ -41,7 +41,7 @@ const SkillCard: React.FC<{ skill: Skill }> = ({ skill }) => {
       className="bg-white/5 border border-white/5 p-3 sm:p-4 rounded-lg hover:border-accent-cyan/50 hover:bg-white/10 transition-all group relative"
     >
       {/* Tooltip */}
-      <div className="absolute -top-12 left-1/2 -translate-x-1/2 bg-dark-900 border border-accent-cyan/30 text-accent-cyan text-xs font-mono px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap shadow-[0_0_10px_rgba(0,240,255,0.2)] z-20">
+      <div className="absolute -top-12 left-1/2 -translate-x-1/2 bg-dark-900 border border-accent-cyan/30 text-accent-cyan text-xs font-mono px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap shadow-[0_0_10px_rgba(244,114,182,0.2)] z-20">
         Level: {skill.level}%
         <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-dark-900 border-r border-b border-accent-cyan/30 rotate-45"></div>
       </div>

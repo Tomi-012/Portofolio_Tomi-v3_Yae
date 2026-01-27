@@ -24,7 +24,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, viewDetailT
       whileInView="show"
       viewport={{ once: true }}
       onClick={() => onClick(project)}
-      className="group relative bg-dark-800 rounded-xl overflow-hidden border border-white/10 hover:border-accent-cyan/50 transition-all duration-300 flex flex-col h-full cursor-pointer shadow-lg hover:shadow-[0_0_20px_rgba(0,240,255,0.1)]"
+      className="group relative bg-dark-800 rounded-xl overflow-hidden border border-white/10 hover:border-accent-cyan/50 transition-all duration-300 flex flex-col h-full cursor-pointer shadow-lg hover:shadow-[0_0_20px_rgba(244,114,182,0.1)]"
     >
       <div className="relative h-36 sm:h-44 md:h-48 overflow-hidden">
         {/* Image and Overlay */}
@@ -109,7 +109,7 @@ const ProjectModal: React.FC<{ project: Project; onClose: () => void }> = ({ pro
           whileHover={{ scale: 1.1, rotate: 90 }}
           whileTap={{ scale: 0.9 }}
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 p-2 bg-black/50 hover:bg-red-500/20 text-white hover:text-red-500 rounded-full transition-colors border border-white/10 backdrop-blur-md"
+          className="absolute top-4 right-4 z-10 p-2 bg-black/50 hover:bg-pink-500/20 text-white hover:text-pink-500 rounded-full transition-colors border border-white/10 backdrop-blur-md"
         >
           <X size={20} />
         </motion.button>
@@ -147,8 +147,8 @@ const ProjectModal: React.FC<{ project: Project; onClose: () => void }> = ({ pro
               {project.tech.map((t) => (
                 <motion.span
                   key={t}
-                  whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(0, 240, 255, 0.15)" }}
-                  className="cursor-default text-sm font-mono text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 px-3 py-1.5 rounded-md shadow-[0_0_10px_rgba(0,240,255,0.05)] transition-colors select-none"
+                  whileHover={{ scale: 1.05, y: -2, backgroundColor: "rgba(244, 114, 182, 0.15)" }}
+                  className="cursor-default text-sm font-mono text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 px-3 py-1.5 rounded-md shadow-[0_0_10px_rgba(244,114,182,0.05)] transition-colors select-none"
                 >
                   {t}
                 </motion.span>
@@ -161,7 +161,7 @@ const ProjectModal: React.FC<{ project: Project; onClose: () => void }> = ({ pro
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 bg-accent-cyan text-black font-bold py-3 px-6 rounded hover:bg-white transition-colors flex items-center justify-center text-center shadow-[0_0_20px_rgba(0,240,255,0.3)] hover:shadow-[0_0_30px_rgba(0,240,255,0.5)]"
+              className="flex-1 bg-accent-cyan text-black font-bold py-3 px-6 rounded hover:bg-white transition-colors flex items-center justify-center text-center shadow-[0_0_20px_rgba(244,114,182,0.3)] hover:shadow-[0_0_30px_rgba(244,114,182,0.5)]"
             >
               <ExternalLink size={18} className="mr-2" /> Live Demo
             </a>
