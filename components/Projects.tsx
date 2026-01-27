@@ -227,7 +227,7 @@ const Projects: React.FC = () => {
     },
     {
       id: 3,
-      title: "Website Portofolio V3",
+      title: "Website Portofolio V3 Raiden",
       description: getDescription(
         "Versi terbaru dari website portofolio pribadi saya dengan desain modern dan pengalaman pengguna yang lebih baik.",
         "Latest version of my personal portfolio website with modern design and enhanced user experience.",
@@ -242,6 +242,21 @@ const Projects: React.FC = () => {
     },
     {
       id: 4,
+      title: "Website Portofolio V3 Yae",
+      description: getDescription(
+        "Versi terbaru dari website portofolio pribadi saya dengan desain modern dan pengalaman pengguna yang lebih baik.",
+        "Latest version of my personal portfolio website with modern design and enhanced user experience.",
+        "モダンなデザインと向上したユーザー体験を備えた、私の個人ポートフォリオウェブサイトの最新バージョンです。"
+      ),
+      tech: ["React", "Vite", "Tailwind CSS", "TypeScript"],
+      link: "https://portofolio-tomi-v3-yae.vercel.app/",
+      github: "https://github.com/Tomi-012",
+      image: "/img/portofolio-thema-yae.png",
+      year: "2025",
+      isTeam: false
+    },
+    {
+      id: 5,
       title: "Website List Joki",
       description: getDescription(
         "Website ini dibuat untuk menawarkan layanan perawatan akun game: login harian, leveling, dan event mingguan. Aman, cepat, dan terpercaya.",
@@ -256,7 +271,7 @@ const Projects: React.FC = () => {
       isTeam: false
     },
     {
-      id: 5,
+      id: 6,
       title: "Website Shiraori Joki V2",
       description: getDescription(
         "Versi kedua dari website Shiraori Joki dengan desain dan fitur yang ditingkatkan untuk layanan akun game.",
@@ -271,7 +286,7 @@ const Projects: React.FC = () => {
       isTeam: true
     },
     {
-      id: 6,
+      id: 7,
       title: "Project PKM",
       description: getDescription(
         "Website project PKM (Program Kreativitas Mahasiswa) yang menampilkan kreativitas dan inovasi mahasiswa.",
@@ -286,7 +301,7 @@ const Projects: React.FC = () => {
       isTeam: true
     },
     {
-      id: 7,
+      id: 8,
       title: "Dashboard E-Commerce",
       description: getDescription(
         "Dashboard e-commerce untuk mengelola produk segar dengan fitur lengkap untuk inventaris, penjualan, dan pelaporan.",
@@ -301,7 +316,7 @@ const Projects: React.FC = () => {
       isTeam: false
     },
     {
-      id: 8,
+      id: 9,
       title: "Lumichan AI",
       description: getDescription(
         "Aplikasi chatbot bertenaga AI dengan kemampuan percakapan cerdas dan antarmuka pengguna modern.",
@@ -316,7 +331,7 @@ const Projects: React.FC = () => {
       isTeam: false
     },
     {
-      id: 9,
+      id: 10,
       title: "Perpustakaan Digital",
       description: getDescription(
         "Sistem manajemen perpustakaan digital untuk mengorganisir dan mengelola koleksi buku dengan antarmuka modern.",
@@ -331,7 +346,7 @@ const Projects: React.FC = () => {
       isTeam: false
     },
     {
-      id: 10,
+      id: 11,
       title: "Traffic RNN",
       description: getDescription(
         "Aplikasi prediksi lalu lintas menggunakan Recurrent Neural Network (RNN) untuk analisis lalu lintas cerdas.",
@@ -346,7 +361,7 @@ const Projects: React.FC = () => {
       isTeam: true
     },
     {
-      id: 11,
+      id: 12,
       title: "SawitMart",
       description: getDescription(
         "Aplikasi web yang dikembangkan menggunakan Angular dan Golang dengan SawitDB.",
@@ -361,7 +376,7 @@ const Projects: React.FC = () => {
       isTeam: false
     },
     {
-      id: 12,
+      id: 13,
       title: "Parfume Lux",
       description: getDescription(
         "Website toko online parfum dengan desain elegan dan fitur katalog produk yang lengkap.",
@@ -376,7 +391,7 @@ const Projects: React.FC = () => {
       isTeam: true
     },
     {
-      id: 13,
+      id: 14,
       title: "Website PT.Cipta Hospital",
       description: getDescription(
         "Saya membuat website ini untuk mempromosikan PT. Cipta Hospital, dalam hal layanan, dll. dan ini untuk menyelesaikan project tugas kuliah.",
@@ -391,7 +406,7 @@ const Projects: React.FC = () => {
       isTeam: false
     },
     {
-      id: 14,
+      id: 15,
       title: "Login Register",
       description: getDescription(
         "Implementasi antarmuka Login & Register yang responsif.",
