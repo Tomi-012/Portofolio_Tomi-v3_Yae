@@ -8,6 +8,7 @@ import LoadingScreen from './components/LoadingScreen';
 import { LanguageProvider } from './contexts/LanguageContext';
 import Home from './pages/Home';
 import BlogPage from './pages/BlogPage';
+import ProjectsPage from './pages/ProjectsPage';
 
 const App: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -30,20 +31,21 @@ const App: React.FC = () => {
             )}
           </AnimatePresence>
 
-          <FlickeringBackground 
-            squareSize={50} 
-            gridGap={2} 
-            flickerChance={0.01} 
+          <FlickeringBackground
+            squareSize={50}
+            gridGap={2}
+            flickerChance={0.01}
             color="#f472b6"
             maxOpacity={0.15}
           />
-          
+
           {!isLoading && (
             <div className="relative z-10">
               <Navbar />
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/blog" element={<BlogPage />} />
+                <Route path="/projects" element={<ProjectsPage />} />
               </Routes>
               <Footer />
             </div>

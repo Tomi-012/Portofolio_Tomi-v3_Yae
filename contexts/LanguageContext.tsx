@@ -18,7 +18,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.contact': 'Hubungi',
     'nav.scanning': 'Memindai...',
     'nav.fixing': 'TERDETEKSI! MEMPERBAIKI...',
-    
+
     // Hero
     'hero.role': 'Full Stack Developer',
     'hero.title.1': 'Membangun',
@@ -51,6 +51,20 @@ const translations: Record<Language, Record<string, string>> = {
     'projects.modal.tech': 'Teknologi',
     'projects.modal.solo': 'Proyek Solo',
     'projects.modal.team': 'Proyek Tim',
+
+    // Projects Page
+    'projectsPage.title': 'Semua Proyek',
+    'projectsPage.subtitle': 'Kumpulan semua proyek yang telah saya kerjakan, mulai dari proyek pribadi hingga proyek tim.',
+    'projectsPage.backHome': 'Kembali ke Beranda',
+    'projectsPage.searchPlaceholder': 'Cari proyek...',
+    'projectsPage.filterAll': 'Semua',
+    'projectsPage.filterSolo': 'Solo',
+    'projectsPage.filterTeam': 'Tim',
+    'projectsPage.allTech': 'Semua Teknologi',
+    'projectsPage.showing': 'Menampilkan',
+    'projectsPage.of': 'dari',
+    'projectsPage.projects': 'proyek',
+    'projectsPage.noResults': 'Tidak ada proyek yang ditemukan.',
 
     // Contact
     'contact.next': 'Apa Selanjutnya?',
@@ -126,6 +140,20 @@ const translations: Record<Language, Record<string, string>> = {
     'projects.modal.solo': 'Solo Project',
     'projects.modal.team': 'Team Project',
 
+    // Projects Page
+    'projectsPage.title': 'All Projects',
+    'projectsPage.subtitle': 'A collection of all projects I have worked on, from personal projects to team collaborations.',
+    'projectsPage.backHome': 'Back to Home',
+    'projectsPage.searchPlaceholder': 'Search projects...',
+    'projectsPage.filterAll': 'All',
+    'projectsPage.filterSolo': 'Solo',
+    'projectsPage.filterTeam': 'Team',
+    'projectsPage.allTech': 'All Technologies',
+    'projectsPage.showing': 'Showing',
+    'projectsPage.of': 'of',
+    'projectsPage.projects': 'projects',
+    'projectsPage.noResults': 'No projects found.',
+
     // Contact
     'contact.next': 'What\'s Next?',
     'contact.title': 'Get In Touch',
@@ -199,6 +227,20 @@ const translations: Record<Language, Record<string, string>> = {
     'projects.modal.tech': '使用技術',
     'projects.modal.solo': '個人プロジェクト',
     'projects.modal.team': 'チームプロジェクト',
+
+    // Projects Page
+    'projectsPage.title': '全プロジェクト',
+    'projectsPage.subtitle': '個人プロジェクトからチームコラボレーションまで、これまで取り組んできた全てのプロジェクト集。',
+    'projectsPage.backHome': 'ホームに戻る',
+    'projectsPage.searchPlaceholder': 'プロジェクトを検索...',
+    'projectsPage.filterAll': '全て',
+    'projectsPage.filterSolo': '個人',
+    'projectsPage.filterTeam': 'チーム',
+    'projectsPage.allTech': '全テクノロジー',
+    'projectsPage.showing': '表示中',
+    'projectsPage.of': '/',
+    'projectsPage.projects': 'プロジェクト',
+    'projectsPage.noResults': 'プロジェクトが見つかりませんでした。',
 
     // Contact
     'contact.next': '次のステップは？',

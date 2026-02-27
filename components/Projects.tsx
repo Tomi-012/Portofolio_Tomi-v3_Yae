@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Folder, Loader2, PlusCircle, X, Calendar, User } from 'lucide-react';
+import { ExternalLink, Github, Folder, PlusCircle, X, Calendar, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Project } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -182,8 +183,7 @@ const ProjectModal: React.FC<{ project: Project; onClose: () => void }> = ({ pro
 
 const Projects: React.FC = () => {
   const { t, language } = useLanguage();
-  const [visibleCount, setVisibleCount] = useState(3);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const FEATURED_COUNT = 6;
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   // Helper function untuk mendapatkan deskripsi berdasarkan bahasa
@@ -347,6 +347,36 @@ const Projects: React.FC = () => {
     },
     {
       id: 11,
+      title: "Aplikasi Absensi Siswa",
+      description: getDescription(
+        "Aplikasi absensi siswa berbasis web untuk memudahkan pencatatan kehadiran siswa secara digital dengan fitur lengkap dan antarmuka modern.",
+        "A web-based student attendance application to facilitate digital student attendance recording with complete features and modern interface.",
+        "完全な機能とモダンなインターフェースを備えた、デジタル生徒出席記録を容易にするウェブベースの生徒出席アプリケーションです。"
+      ),
+      tech: ["PHP", "Tailwind CSS", "MySQL"],
+      link: "https://masrori.my.id/app-absensi.masrori.my.id/index.php",
+      github: "https://github.com/Tomi-012",
+      image: "/img/Aplikasi Absensi Siswa.png",
+      year: "2025",
+      isTeam: true
+    },
+    {
+      id: 12,
+      title: "Aplikasi CBT Siswa",
+      description: getDescription(
+        "Aplikasi Computer Based Test (CBT) siswa berbasis web untuk melaksanakan ujian secara online dengan fitur manajemen soal dan penilaian otomatis.",
+        "A web-based Computer Based Test (CBT) student application for conducting online exams with question management and automatic grading features.",
+        "問題管理と自動採点機能を備えた、オンライン試験を実施するためのウェブベースのコンピュータベーステスト（CBT）学生アプリケーションです。"
+      ),
+      tech: ["PHP", "Tailwind CSS", "MySQL"],
+      link: "https://masrori.my.id/app-cbt.masrori.my.id/",
+      github: "https://github.com/Tomi-012",
+      image: "/img/Aplikasi CBT Siswa.png",
+      year: "2025",
+      isTeam: true
+    },
+    {
+      id: 13,
       title: "Traffic RNN",
       description: getDescription(
         "Aplikasi prediksi lalu lintas menggunakan Recurrent Neural Network (RNN) untuk analisis lalu lintas cerdas.",
@@ -361,7 +391,7 @@ const Projects: React.FC = () => {
       isTeam: true
     },
     {
-      id: 12,
+      id: 14,
       title: "SawitMart",
       description: getDescription(
         "Aplikasi web yang dikembangkan menggunakan Angular dan Golang dengan SawitDB.",
@@ -376,7 +406,7 @@ const Projects: React.FC = () => {
       isTeam: false
     },
     {
-      id: 13,
+      id: 15,
       title: "Parfume Lux",
       description: getDescription(
         "Website toko online parfum dengan desain elegan dan fitur katalog produk yang lengkap.",
@@ -391,7 +421,7 @@ const Projects: React.FC = () => {
       isTeam: true
     },
     {
-      id: 14,
+      id: 16,
       title: "Website PT.Cipta Hospital",
       description: getDescription(
         "Saya membuat website ini untuk mempromosikan PT. Cipta Hospital, dalam hal layanan, dll. dan ini untuk menyelesaikan project tugas kuliah.",
@@ -406,7 +436,7 @@ const Projects: React.FC = () => {
       isTeam: false
     },
     {
-      id: 15,
+      id: 17,
       title: "Login Register",
       description: getDescription(
         "Implementasi antarmuka Login & Register yang responsif.",
@@ -422,17 +452,8 @@ const Projects: React.FC = () => {
     }
   ];
 
-  const handleLoadMore = () => {
-    setIsLoadingMore(true);
-    // Simulate network delay for effect
-    setTimeout(() => {
-      setVisibleCount((prev) => Math.min(prev + 3, allProjects.length));
-      setIsLoadingMore(false);
-    }, 600);
-  };
-
-  const displayedProjects = allProjects.slice(0, visibleCount);
-  const hasMore = visibleCount < allProjects.length;
+  const displayedProjects = allProjects.slice(0, FEATURED_COUNT);
+  const hasMore = allProjects.length > FEATURED_COUNT;
 
   return (
     <section id="projects" className="py-12 sm:py-16 md:py-20 relative z-10">
@@ -465,21 +486,12 @@ const Projects: React.FC = () => {
 
         <div className="mt-8 sm:mt-10 md:mt-12 text-center space-y-3 sm:space-y-4">
           {hasMore && (
-            <button
-              onClick={handleLoadMore}
-              disabled={isLoadingMore}
-              className="px-6 sm:px-8 py-2.5 sm:py-3 bg-transparent border border-accent-cyan/50 text-accent-cyan rounded hover:bg-accent-cyan/10 hover:border-accent-cyan transition-all flex items-center mx-auto font-mono uppercase tracking-wider text-xs sm:text-sm group"
+            <Link
+              to="/projects"
+              className="px-6 sm:px-8 py-2.5 sm:py-3 bg-transparent border border-accent-cyan/50 text-accent-cyan rounded hover:bg-accent-cyan/10 hover:border-accent-cyan transition-all inline-flex items-center mx-auto font-mono uppercase tracking-wider text-xs sm:text-sm group"
             >
-              {isLoadingMore ? (
-                <>
-                  <Loader2 size={14} className="mr-2 animate-spin sm:w-4 sm:h-4" /> {t('projects.loading')}
-                </>
-              ) : (
-                <>
-                  <PlusCircle size={14} className="mr-2 group-hover:rotate-90 transition-transform sm:w-4 sm:h-4" /> {t('projects.loadMore')}
-                </>
-              )}
-            </button>
+              <PlusCircle size={14} className="mr-2 group-hover:rotate-90 transition-transform sm:w-4 sm:h-4" /> {t('projects.loadMore')}
+            </Link>
           )}
 
           <motion.div
