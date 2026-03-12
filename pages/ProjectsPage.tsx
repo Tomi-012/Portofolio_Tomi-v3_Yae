@@ -368,7 +368,7 @@ const ProjectsPage: React.FC = () => {
                 "完全な機能とモダンなインターフェースを備えた、デジタル生徒出席記録を容易にするウェブベースの生徒出席アプリケーションです。"
             ),
             tech: ["PHP", "Tailwind CSS", "MySQL"],
-            link: "https://masrori.my.id/app-absensi.masrori.my.id/index.php",
+            link: "https://app-absensi.masrori.my.id/",
             github: "https://github.com/Tomi-012",
             image: "/img/Aplikasi Absensi Siswa.png",
             year: "2025",
@@ -383,7 +383,7 @@ const ProjectsPage: React.FC = () => {
                 "問題管理と自動採点機能を備えた、オンライン試験を実施するためのウェブベースのコンピュータベーステスト（CBT）学生アプリケーションです。"
             ),
             tech: ["PHP", "Tailwind CSS", "MySQL"],
-            link: "https://masrori.my.id/app-cbt.masrori.my.id/",
+            link: "https://app-cbt.masrori.my.id/",
             github: "https://github.com/Tomi-012",
             image: "/img/Aplikasi CBT Siswa.png",
             year: "2025",
@@ -391,6 +391,21 @@ const ProjectsPage: React.FC = () => {
         },
         {
             id: 13,
+            title: "MangaBurn",
+            description: getDescription(
+                "Platform baca manga & komik modern dengan fitur lengkap untuk manajemen komik, bookmark, history baca, dan sistem rating.",
+                "Modern manga & comic reading platform with complete features for comic management, bookmarking, reading history, and rating system.",
+                "漫画管理、ブックマーク、閲覧履歴、評価システムを完備したモダンな漫画＆コミック読書プラットフォーム。"
+            ),
+            tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "MySQL", "NextAuth.js"],
+            link: "https://mangaburn.masrori.my.id/",
+            github: "https://github.com/Tomi-012",
+            image: "/img/Homepage Website Mangaburn.png",
+            year: "2026",
+            isTeam: false
+        },
+        {
+            id: 14,
             title: "Traffic RNN",
             description: getDescription(
                 "Aplikasi prediksi lalu lintas menggunakan Recurrent Neural Network (RNN) untuk analisis lalu lintas cerdas.",
@@ -405,7 +420,7 @@ const ProjectsPage: React.FC = () => {
             isTeam: true
         },
         {
-            id: 14,
+            id: 15,
             title: "SawitMart",
             description: getDescription(
                 "Aplikasi web yang dikembangkan menggunakan Angular dan Golang dengan SawitDB.",
@@ -420,7 +435,7 @@ const ProjectsPage: React.FC = () => {
             isTeam: false
         },
         {
-            id: 15,
+            id: 16,
             title: "Parfume Lux",
             description: getDescription(
                 "Website toko online parfum dengan desain elegan dan fitur katalog produk yang lengkap.",
@@ -435,7 +450,7 @@ const ProjectsPage: React.FC = () => {
             isTeam: true
         },
         {
-            id: 16,
+            id: 17,
             title: "Website PT.Cipta Hospital",
             description: getDescription(
                 "Saya membuat website ini untuk mempromosikan PT. Cipta Hospital, dalam hal layanan, dll. dan ini untuk menyelesaikan project tugas kuliah.",
@@ -450,7 +465,7 @@ const ProjectsPage: React.FC = () => {
             isTeam: false
         },
         {
-            id: 17,
+            id: 18,
             title: "Login Register",
             description: getDescription(
                 "Implementasi antarmuka Login & Register yang responsif.",
