@@ -219,7 +219,7 @@ const ProjectsPage: React.FC = () => {
             ),
             tech: ["VueJS", "HTML", "CSS", "JavaScript"],
             link: "https://portfolio-tomi.vercel.app/",
-            github: "https://github.com/Tomi-012",
+            github: 'https://github.com/Tomi-012/Portfolio_Tomi',
             image: "https://masrori.my.id/fto_tmi/Portfolio_Tomi.png",
             year: "2024",
             isTeam: false
@@ -234,7 +234,7 @@ const ProjectsPage: React.FC = () => {
             ),
             tech: ["React", "Vite", "Tailwind CSS"],
             link: "https://portofolio-tomi-v2.vercel.app/",
-            github: "https://github.com/Tomi-012",
+            github: 'https://github.com/Tomi-012/Portofolio_Tomi-v2',
             image: "https://masrori.my.id/fto_tmi/portofolio-v2.png",
             year: "2024",
             isTeam: false
@@ -309,7 +309,7 @@ const ProjectsPage: React.FC = () => {
             ),
             tech: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
             link: "https://project-pkm.vercel.app/",
-            github: "https://github.com/Tomi-012",
+            github: 'https://github.com/Tomi-012/Project-PKM',
             image: "/img/project-pkm.png",
             year: "2025",
             isTeam: true
@@ -489,13 +489,28 @@ const ProjectsPage: React.FC = () => {
             ),
             tech: ["HTML", "CSS", "JavaScript", "Bootstrap"],
             link: "https://web-rs-pt-cipta-hospital.vercel.app/",
-            github: "https://github.com/Tomi-012",
+            github: 'https://github.com/Tomi-012/Web_Rs.PT.Cipta-Hospital',
             image: "https://masrori.my.id/fto_tmi/PT.Cipta%20Hospital.png",
             year: "2025",
             isTeam: false
         },
         {
             id: 20,
+            title: "Motion Tabs",
+            description: getDescription(
+                "Implementasi animasi menu navigasi interaktif menggunakan HTML, CSS, dan JavaScript murni.",
+                "Interactive navigation menu animation implementation using pure HTML, CSS, and JavaScript.",
+                "純粋なHTML、CSS、JavaScriptを使用したインタラクティブなナビゲーションメニューアニメーションの実装。"
+            ),
+            tech: ["HTML", "CSS", "JavaScript"],
+            link: "https://motion-tabs-nav.vercel.app",
+            github: 'https://github.com/Tomi-012/motion-tabs-nav',
+            image: "/img/Motion-tabs.png",
+            year: "2024",
+            isTeam: false
+        },
+        {
+            id: 21,
             title: "Login Register",
             description: getDescription(
                 "Implementasi antarmuka Login & Register yang responsif.",
@@ -504,7 +519,7 @@ const ProjectsPage: React.FC = () => {
             ),
             tech: ["HTML", "JavaScript", "PHP", "Tailwind CSS"],
             link: "https://login-register-seven-gules.vercel.app/",
-            github: "https://github.com/Tomi-012",
+            github: 'https://github.com/Tomi-012/Login-Register',
             image: "/img/login-register.png",
             year: "2025",
             isTeam: false
