@@ -401,7 +401,7 @@ const Projects: React.FC = () => {
       tech: ["React", "Next.js App Router", "Tailwind CSS", "Framer Motion", "MySQL", "Auth.js (NextAuth v5)"],
       link: "https://animeburn.masrori.my.id",
       github: "https://github.com/Tomi-012",
-      image: "/public/img/Homepage Website AnimeBurn.png",
+      image: "/img/Homepage Website AnimeBurn.png",
       year: "2026",
       isTeam: false
     },
@@ -431,7 +431,7 @@ const Projects: React.FC = () => {
       tech: ["HTML", "CSS", "JavaScript"],
       link: "https://spk-calculator.vercel.app",
       github: "https://github.com/Tomi-012",
-      image: "/public/img/SPK Calculator.png",
+      image: "/img/SPK Calculator.png",
       year: "2026",
       isTeam: true
     },
