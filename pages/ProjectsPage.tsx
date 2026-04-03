@@ -405,6 +405,21 @@ const ProjectsPage: React.FC = () => {
             isTeam: false
         },
         {
+            id: 98,
+            title: "AnimeBurn",
+            description: getDescription(
+                "Platform streaming anime dengan fitur lengkap seperti bookmark, riwayat tontonan, dan download mode.",
+                "Anime streaming platform with complete features like bookmarking, watch history, and download mode.",
+                "ブックマーク、視聴履歴、ダウンロードモードなどの完全な機能を備えたアニメストリーミングプラットフォーム。"
+            ),
+            tech: ["React", "Next.js App Router", "Tailwind CSS", "Framer Motion", "MySQL", "Auth.js (NextAuth v5)"],
+            link: "https://animeburn.masrori.my.id",
+            github: "https://github.com/Tomi-012",
+            image: "/public/img/Homepage Website AnimeBurn.png",
+            year: "2026",
+            isTeam: false
+        },
+        {
             id: 14,
             title: "Traffic RNN",
             description: getDescription(
@@ -417,6 +432,21 @@ const ProjectsPage: React.FC = () => {
             github: "https://github.com/Tomi-012",
             image: "/img/trafic-rnn_e-learning-unpam.png",
             year: "2025",
+            isTeam: true
+        },
+        {
+            id: 99,
+            title: "SPK Calculator",
+            description: getDescription(
+                "Kalkulator Sistem Pendukung Keputusan multi-metode dengan log perhitungan detail.",
+                "Multi-method Decision Support System calculator with detailed calculation logs.",
+                "詳細な計算ログを備えたマルチメソッド意思決定支援システム計算機。"
+            ),
+            tech: ["HTML", "CSS", "JavaScript"],
+            link: "https://spk-calculator.vercel.app",
+            github: "https://github.com/Tomi-012",
+            image: "/public/img/SPK Calculator.png",
+            year: "2026",
             isTeam: true
         },
         {
