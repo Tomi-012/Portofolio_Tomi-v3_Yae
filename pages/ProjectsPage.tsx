@@ -405,7 +405,7 @@ const ProjectsPage: React.FC = () => {
             isTeam: false
         },
         {
-            id: 98,
+            id: 14,
             title: "AnimeBurn",
             description: getDescription(
                 "Platform streaming anime dengan fitur lengkap seperti bookmark, riwayat tontonan, dan download mode.",
@@ -420,7 +420,7 @@ const ProjectsPage: React.FC = () => {
             isTeam: false
         },
         {
-            id: 14,
+            id: 15,
             title: "Traffic RNN",
             description: getDescription(
                 "Aplikasi prediksi lalu lintas menggunakan Recurrent Neural Network (RNN) untuk analisis lalu lintas cerdas.",
@@ -435,7 +435,7 @@ const ProjectsPage: React.FC = () => {
             isTeam: true
         },
         {
-            id: 99,
+            id: 16,
             title: "SPK Calculator",
             description: getDescription(
                 "Kalkulator Sistem Pendukung Keputusan multi-metode dengan log perhitungan detail.",
@@ -450,7 +450,7 @@ const ProjectsPage: React.FC = () => {
             isTeam: true
         },
         {
-            id: 15,
+            id: 17,
             title: "SawitMart",
             description: getDescription(
                 "Aplikasi web yang dikembangkan menggunakan Angular dan Golang dengan SawitDB.",
@@ -465,7 +465,7 @@ const ProjectsPage: React.FC = () => {
             isTeam: false
         },
         {
-            id: 16,
+            id: 18,
             title: "Parfume Lux",
             description: getDescription(
                 "Website toko online parfum dengan desain elegan dan fitur katalog produk yang lengkap.",
@@ -480,7 +480,7 @@ const ProjectsPage: React.FC = () => {
             isTeam: true
         },
         {
-            id: 17,
+            id: 19,
             title: "Website PT.Cipta Hospital",
             description: getDescription(
                 "Saya membuat website ini untuk mempromosikan PT. Cipta Hospital, dalam hal layanan, dll. dan ini untuk menyelesaikan project tugas kuliah.",
@@ -495,7 +495,7 @@ const ProjectsPage: React.FC = () => {
             isTeam: false
         },
         {
-            id: 18,
+            id: 20,
             title: "Login Register",
             description: getDescription(
                 "Implementasi antarmuka Login & Register yang responsif.",
