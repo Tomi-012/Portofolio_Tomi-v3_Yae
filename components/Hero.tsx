@@ -341,7 +341,7 @@ const Hero: React.FC = () => {
 
                 {/* QR Code Container with Protection */}
                 <div 
-                  className="relative p-3 bg-white rounded-xl shadow-lg my-2 flex items-center justify-center select-none"
+                  className="relative my-2 flex items-center justify-center select-none"
                   onContextMenu={(e) => e.preventDefault()}
                 >
                   <img
@@ -349,7 +349,7 @@ const Hero: React.FC = () => {
                     alt="QRIS DANA Mas Tomi"
                     draggable={false}
                     onContextMenu={(e) => e.preventDefault()}
-                    className="w-52 h-52 sm:w-60 sm:h-60 object-contain rounded pointer-events-none select-none"
+                    className="w-52 h-52 sm:w-60 sm:h-60 object-contain rounded-lg pointer-events-none select-none"
                   />
                   {/* Invisible Overlay to block inspect/drag/right-click */}
                   <div 
