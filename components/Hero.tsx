@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Download, Github, Linkedin, Mail, Instagram, Facebook } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, Download, Github, Linkedin, Mail, Instagram, Facebook, HandHeart, X, QrCode } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 // --- Komponen Typewriter Internal ---
@@ -58,6 +58,10 @@ const Typewriter: React.FC<{
 
 const Hero: React.FC = () => {
   const { t, language } = useLanguage();
+  const [isDonateOpen, setIsDonateOpen] = useState(false);
+
+  // URL gambar QRIS DANA
+  const qrisImageUrl = "https://masrori.my.id/fto_tmi/qris-dana.png";
 
   const handleScrollToProjects = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -183,7 +187,7 @@ const Hero: React.FC = () => {
                initial={{ opacity: 0 }}
                animate={{ opacity: 1 }}
                transition={{ delay: 4.7, duration: 1 }}
-               className="mt-8 sm:mt-12 flex items-center space-x-4 sm:space-x-6"
+               className="mt-8 sm:mt-12 flex flex-wrap items-center gap-4 sm:gap-6"
             >
                <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white hover:scale-110 transition-all transform hover:-translate-y-1">
                  <Github size={20} className="sm:w-6 sm:h-6" />
@@ -200,6 +204,15 @@ const Hero: React.FC = () => {
                <a href={socialLinks.email} className="text-gray-400 hover:text-white hover:scale-110 transition-all transform hover:-translate-y-1">
                  <Mail size={20} className="sm:w-6 sm:h-6" />
                </a>
+
+               {/* Donate Button */}
+               <button
+                 onClick={() => setIsDonateOpen(true)}
+                 className="flex items-center space-x-2 px-3.5 py-1.5 rounded-xl border border-accent-cyan/40 bg-accent-cyan/15 text-accent-cyan hover:bg-accent-cyan/30 hover:border-accent-cyan transition-all duration-300 hover:scale-105 shadow-[0_0_15px_rgba(244,114,182,0.25)] hover:shadow-[0_0_20px_rgba(244,114,182,0.5)] cursor-pointer group"
+               >
+                 <HandHeart size={18} className="text-accent-cyan group-hover:scale-110 transition-transform" />
+                 <span className="text-sm font-semibold tracking-wide">{t('hero.donate')}</span>
+               </button>
             </motion.div>
           </motion.div>
 
@@ -256,6 +269,103 @@ const Hero: React.FC = () => {
 
         </div>
       </div>
+
+      {/* Donate QRIS DANA Modal */}
+      <AnimatePresence>
+        {isDonateOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsDonateOpen(false)}
+              className="absolute inset-0 bg-dark-900/80 backdrop-blur-md"
+            />
+
+            {/* Modal Dialog */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ type: "spring", duration: 0.5, bounce: 0.3 }}
+              className="relative w-full max-w-lg bg-dark-800/95 border border-accent-cyan/30 rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(244,114,182,0.35)] overflow-hidden z-10"
+            >
+              {/* Glow Accent Effects */}
+              <div className="absolute -top-20 -right-20 w-40 h-40 bg-accent-cyan/20 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-accent-purple/20 rounded-full blur-3xl pointer-events-none" />
+
+              {/* Header */}
+              <div className="flex items-center justify-between pb-4 border-b border-white/10">
+                <div className="flex items-center space-x-3">
+                  <div className="p-2 rounded-xl bg-accent-cyan/20 border border-accent-cyan/30 text-accent-cyan">
+                    <HandHeart size={22} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-bold text-white tracking-wide">
+                      {t('donate.title')}
+                    </h3>
+                    <p className="text-xs text-accent-cyan font-mono">
+                      QRIS / DANA Payment
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setIsDonateOpen(false)}
+                  className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              {/* Description */}
+              <p className="text-xs sm:text-sm text-gray-300 my-4 leading-relaxed">
+                {t('donate.desc')}
+              </p>
+
+              {/* QRIS Card */}
+              <div className="bg-dark-900/80 border border-accent-purple/30 rounded-xl p-5 flex flex-col items-center text-center relative shadow-inner">
+                {/* QR Header Badge */}
+                <div className="flex items-center justify-between w-full mb-3 pb-2 border-b border-white/5">
+                  <div className="flex items-center space-x-2 text-left">
+                    <QrCode size={18} className="text-accent-cyan" />
+                    <div>
+                      <h4 className="text-sm font-bold text-white">{t('donate.qrisTitle')}</h4>
+                      <p className="text-[10px] text-gray-400">Scan QR Code</p>
+                    </div>
+                  </div>
+                  <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-[#118EEA]/20 text-[#118EEA] border border-[#118EEA]/40 rounded">
+                    DANA
+                  </span>
+                </div>
+
+                {/* QR Code Container with Protection */}
+                <div 
+                  className="relative p-3 bg-white rounded-xl shadow-lg my-2 flex items-center justify-center select-none"
+                  onContextMenu={(e) => e.preventDefault()}
+                >
+                  <img
+                    src={qrisImageUrl}
+                    alt="QRIS DANA Mas Tomi"
+                    draggable={false}
+                    onContextMenu={(e) => e.preventDefault()}
+                    className="w-52 h-52 sm:w-60 sm:h-60 object-contain rounded pointer-events-none select-none"
+                  />
+                  {/* Invisible Overlay to block inspect/drag/right-click */}
+                  <div 
+                    className="absolute inset-0 z-20" 
+                    onContextMenu={(e) => e.preventDefault()} 
+                  />
+                </div>
+
+                <p className="text-[11px] sm:text-xs text-gray-400 mt-2 max-w-xs leading-relaxed">
+                  {t('donate.qrisDesc')}
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

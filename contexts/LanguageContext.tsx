@@ -26,6 +26,15 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.desc': 'Saya merancang dan mengembangkan pengalaman web yang menarik dengan fokus pada kinerja, estetika, dan kode yang bersih.',
     'hero.cta.projects': 'Lihat Karya Saya',
     'hero.cta.cv': 'Unduh CV',
+    'hero.donate': 'Donasi',
+    'donate.title': 'Dukung Mas Tomi',
+    'donate.desc': 'Jika proyek saya membantu atau menginspirasi Anda, pertimbangkan untuk memberikan dukungan. Setiap kontribusi sangat berarti! ❤️',
+    'donate.qrisTitle': 'QRIS DANA',
+    'donate.qrisDesc': 'Scan QR menggunakan aplikasi DANA atau e-wallet/mobile banking apa pun yang mendukung QRIS',
+    'donate.danaNumber': 'Nomor DANA',
+    'donate.copy': 'Salin',
+    'donate.copied': 'Tersalin!',
+    'donate.openDana': 'Buka DANA',
 
     // About
     'about.title': 'Tentang Saya',
@@ -114,6 +123,15 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.desc': 'I design and develop engaging web experiences with a focus on performance, aesthetics, and clean code.',
     'hero.cta.projects': 'View My Work',
     'hero.cta.cv': 'Download CV',
+    'hero.donate': 'Donate',
+    'donate.title': 'Support Mas Tomi',
+    'donate.desc': 'If my work helps you, consider supporting development. Every contribution keeps projects alive and growing. Thank you! ❤️',
+    'donate.qrisTitle': 'QRIS DANA',
+    'donate.qrisDesc': 'Scan QR with DANA app or any QRIS-supported e-wallet & mobile banking',
+    'donate.danaNumber': 'DANA Number',
+    'donate.copy': 'Copy',
+    'donate.copied': 'Copied!',
+    'donate.openDana': 'Open DANA',
 
     // About
     'about.title': 'About Me',
@@ -202,6 +220,15 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.desc': 'パフォーマンス、美学、クリーンなコードに焦点を当てた魅力的なウェブ体験を設計・開発しています。',
     'hero.cta.projects': '作品を見る',
     'hero.cta.cv': '履歴書をダウンロード',
+    'hero.donate': '寄付する',
+    'donate.title': 'Mas Tomiを支援する',
+    'donate.desc': '私の作品がお役に立ちましたら、ご支援をご検討ください。皆様のご支援が活動の励みになります！❤️',
+    'donate.qrisTitle': 'QRIS DANA',
+    'donate.qrisDesc': 'DANAアプリまたはQRIS対応の決済アプリでQRコードをスキャンしてください',
+    'donate.danaNumber': 'DANA番号',
+    'donate.copy': 'コピー',
+    'donate.copied': 'コピー済み！',
+    'donate.openDana': 'DANAを開く',
 
     // About
     'about.title': '自己紹介',
