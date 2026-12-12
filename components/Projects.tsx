@@ -309,7 +309,7 @@ const Projects: React.FC = () => {
         "在庫、販売、レポート機能を完備した生鮮食品管理用Eコマースダッシュボードです。"
       ),
       tech: ["React", "Next.JS", "TypeScript", "Tailwind CSS"],
-      link: "https://sumber-segar.com",
+      link: "https://sumbersegar.masrori.my.id",
       github: "https://github.com/Tomi-012",
       image: "https://masrori.my.id/fto_tmi/Sumber%20Segar%20Dashboard.png",
       year: "2025",
