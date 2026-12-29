@@ -390,7 +390,7 @@ const Projects: React.FC = () => {
       tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "MySQL", "NextAuth.js"],
       link: "https://mangaburn.masrori.my.id/",
       github: "https://github.com/Tomi-012",
-      image: "/img/Homepage Website Mangaburn.png",
+      image: "/img/mangaburn-homepage-v2.png",
       year: "2026",
       isTeam: false
     },
