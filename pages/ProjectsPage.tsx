@@ -477,7 +477,7 @@ const ProjectsPage: React.FC = () => {
                 "12以上のBYOKクラウドVision AIと精密バブルオーバーレイエンジンを搭載した、リアルタイム漫画・コミック翻訳Chrome拡張機能（Manifest V3）。"
             ),
             tech: ["JavaScript", "Chrome Extension MV3", "HTML", "CSS", "Vision AI"],
-            link: "",
+            link: "https://github.com/Tomi-012/Extensions-Translate-Teks-Manga-Komic",
             github: "https://github.com/Tomi-012/Extensions-Translate-Teks-Manga-Komic",
             image: "/img/screen-translator-extension.png",
             year: "2026",
