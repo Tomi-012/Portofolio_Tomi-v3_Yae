@@ -463,7 +463,7 @@ const Projects: React.FC = () => {
         "12以上のBYOKクラウドVision AIと精密バブルオーバーレイエンジンを搭載した、リアルタイム漫画・コミック翻訳Chrome拡張機能（Manifest V3）。"
       ),
       tech: ["JavaScript", "Chrome Extension MV3", "HTML", "CSS", "Vision AI"],
-      link: "https://github.com/Tomi-012/Extensions-Translate-Teks-Manga-Komic",
+      link: "",
       github: "https://github.com/Tomi-012/Extensions-Translate-Teks-Manga-Komic",
       image: "/img/screen-translator-extension.png",
       year: "2026",
@@ -478,8 +478,8 @@ const Projects: React.FC = () => {
         "フローティングバブル、ハイブリッドBYOK AI、オフラインML Kitによるリアルタイム漫画・ウェブトゥーン画面翻訳ネイティブAndroidアプリ（Kotlin / Jetpack Compose）。"
       ),
       tech: ["Kotlin", "Jetpack Compose", "Material 3", "Android", "Google ML Kit", "Vision AI"],
-      link: "https://github.com/Tomi-012/Screen-Translator-Pro-Releases",
-      github: "https://github.com/Tomi-012/Aplikasi-Translate-Teks-Manga-Komic",
+      link: "",
+      github: "https://github.com/Tomi-012/Screen-Translator-Pro-Releases",
       image: "/img/screen-translator-mobile.png",
       year: "2026",
       isTeam: false
