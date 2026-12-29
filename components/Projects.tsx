@@ -58,15 +58,17 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, viewDetailT
             >
               <Github size={18} className="sm:w-5 sm:h-5" />
             </a>
-            <a
-              href={project.link}
-              onClick={(e) => { e.stopPropagation(); }}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-accent-cyan hover:scale-110 transition-all p-1"
-            >
-              <ExternalLink size={18} className="sm:w-5 sm:h-5" />
-            </a>
+            {project.link && (
+              <a
+                href={project.link}
+                onClick={(e) => { e.stopPropagation(); }}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-accent-cyan hover:scale-110 transition-all p-1"
+              >
+                <ExternalLink size={18} className="sm:w-5 sm:h-5" />
+              </a>
+            )}
           </div>
         </div>
 
@@ -158,14 +160,16 @@ const ProjectModal: React.FC<{ project: Project; onClose: () => void }> = ({ pro
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-white/10">
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 bg-accent-cyan text-black font-bold py-3 px-6 rounded hover:bg-white transition-colors flex items-center justify-center text-center shadow-[0_0_20px_rgba(244,114,182,0.3)] hover:shadow-[0_0_30px_rgba(244,114,182,0.5)]"
-            >
-              <ExternalLink size={18} className="mr-2" /> Live Demo
-            </a>
+            {project.link && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 bg-accent-cyan text-black font-bold py-3 px-6 rounded hover:bg-white transition-colors flex items-center justify-center text-center shadow-[0_0_20px_rgba(244,114,182,0.3)] hover:shadow-[0_0_30px_rgba(244,114,182,0.5)]"
+              >
+                <ExternalLink size={18} className="mr-2" /> Live Demo
+              </a>
+            )}
             <a
               href={project.github}
               target="_blank"
@@ -407,6 +411,126 @@ const Projects: React.FC = () => {
     },
     {
       id: 15,
+      title: "Bongkar Karisma (Web 3D Engine)",
+      description: getDescription(
+        "Simulasi 3D interaktif bongkar pasang mesin & motor Honda Karisma 125–212 cc lengkap dengan animasi komponen dan resep bore-up.",
+        "Interactive 3D engine disassembly simulator for Honda Karisma 125–212 cc featuring animated components and bore-up recipes.",
+        "Honda Karisma 125〜212ccエンジンを部品ごとに分解・確認できるインタラクティブな3Dシミュレーター。ボアアップレシピも収録。"
+      ),
+      tech: ["Three.js", "Vite", "JavaScript", "WebGL", "HTML", "CSS"],
+      link: "https://website-3d-engine.vercel.app/",
+      github: "https://github.com/Tomi-012/Website-3D-Engine-",
+      image: "/img/website-3d-engine.png",
+      year: "2026",
+      isTeam: false
+    },
+    {
+      id: 16,
+      title: "RoriHack",
+      description: getDescription(
+        "Portal membership dan langganan bilingual (ID/EN) dengan pembayaran otomatis DOKU Checkout, manajemen akses, notifikasi Telegram, dan keamanan berlapis.",
+        "Bilingual membership and subscription portal featuring automated DOKU Checkout payments, license management, Telegram alerts, and security controls.",
+        "DOKU Checkout自動決済、ライセンス管理、Telegram通知、多層セキュリティを備えたバイリンガル（ID/EN）会員・サブスクリプションポータル。"
+      ),
+      tech: ["PHP", "MySQL", "JavaScript", "CSS", "DOKU Checkout", "Cloudflare", "Telegram Bot API"],
+      link: "https://rorihack.biz.id/",
+      github: "https://github.com/Tomi-012",
+      image: "/img/rorihack.jpg",
+      year: "2026",
+      isTeam: false
+    },
+    {
+      id: 17,
+      title: "Fauzan Net Prabayar",
+      description: getDescription(
+        "Sistem billing & operasional ISP prabayar terintegrasi MikroTik PPPoE, Midtrans Snap, notifikasi WhatsApp, client area pelanggan, dan katalog paket publik.",
+        "Prepaid ISP billing and operations platform integrating MikroTik PPPoE, Midtrans Snap, WhatsApp notifications, customer portal, and public catalog.",
+        "MikroTik PPPoE、Midtrans Snap決済、WhatsApp通知、顧客ポータル、公開プランカタログを統合したプリペイドISP課金・運用プラットフォーム。"
+      ),
+      tech: ["PHP", "Tailwind CSS", "JavaScript", "MySQL", "MikroTik API", "Midtrans"],
+      link: "https://prabayar.fzn.co.id",
+      github: "https://github.com/Tomi-012/Website-Prabayar-Fauzan-Net",
+      image: "/img/fauzan-net-prabayar.png",
+      year: "2026",
+      isTeam: true
+    },
+    {
+      id: 18,
+      title: "Screen Translator Pro (Chrome Extension)",
+      description: getDescription(
+        "Ekstensi Chrome Manifest V3 penerjemah manga & komik real-time dengan 12+ provider Cloud Vision AI (BYOK) dan mesin overlay bubble presisi.",
+        "Chrome Manifest V3 extension for real-time manga & comic translation powered by 12+ BYOK Cloud Vision AI providers and a precision bubble overlay engine.",
+        "12以上のBYOKクラウドVision AIと精密バブルオーバーレイエンジンを搭載した、リアルタイム漫画・コミック翻訳Chrome拡張機能（Manifest V3）。"
+      ),
+      tech: ["JavaScript", "Chrome Extension MV3", "HTML", "CSS", "Vision AI"],
+      link: "",
+      github: "https://github.com/Tomi-012/Extensions-Translate-Teks-Manga-Komic",
+      image: "/img/screen-translator-extension.png",
+      year: "2026",
+      isTeam: false
+    },
+    {
+      id: 19,
+      title: "Screen Translator Pro (Android)",
+      description: getDescription(
+        "Aplikasi Android native (Kotlin & Jetpack Compose) penerjemah layar manga dan webtoon real-time dengan Floating Bubble Overlay, Hybrid BYOK AI, dan ML Kit offline.",
+        "Native Android app (Kotlin & Jetpack Compose) for real-time manga and webtoon screen translation with a floating bubble overlay, hybrid BYOK AI, and offline ML Kit.",
+        "フローティングバブル、ハイブリッドBYOK AI、オフラインML Kitによるリアルタイム漫画・ウェブトゥーン画面翻訳ネイティブAndroidアプリ（Kotlin / Jetpack Compose）。"
+      ),
+      tech: ["Kotlin", "Jetpack Compose", "Material 3", "Android", "Google ML Kit", "Vision AI"],
+      link: "https://github.com/Tomi-012/Screen-Translator-Pro-Releases",
+      github: "https://github.com/Tomi-012/Aplikasi-Translate-Teks-Manga-Komic",
+      image: "/img/screen-translator-mobile.png",
+      year: "2026",
+      isTeam: false
+    },
+    {
+      id: 20,
+      title: "ClipForge Studio",
+      description: getDescription(
+        "Aplikasi web AI Auto Video Clipper self-hosted yang mengubah video YouTube/lokal menjadi klip Shorts 9:16 & Highlight 16:9 dengan Whisper, MediaPipe, FFmpeg, Remotion, dan YouTube OAuth.",
+        "Self-hosted AI auto video clipper transforming long YouTube/local videos into 9:16 Shorts and 16:9 highlights with Whisper, MediaPipe, FFmpeg, Remotion, and YouTube OAuth.",
+        "Whisper、MediaPipe、FFmpeg、Remotion、YouTube OAuthを活用し、長尺動画を9:16ショート動画や16:9ハイライトに自動編集するセルフホスト型AIクリッパー。"
+      ),
+      tech: ["React", "Vite", "Tailwind CSS", "Remotion", "Python", "FastAPI", "FFmpeg", "Whisper", "Gemini AI"],
+      link: "",
+      github: "https://github.com/Tomi-012/ClipForge-Studio",
+      image: "/img/clipforge-studio.png",
+      year: "2026",
+      isTeam: false
+    },
+    {
+      id: 21,
+      title: "KAGE & IRON (MMORPG ASCII)",
+      description: getDescription(
+        "Game web Action MMORPG open-world dengan shader 3D-to-ASCII real-time (WebGL2/GLSL), refleksi air planar, 3 kelas, sistem equipment visual, dan 21 skill.",
+        "Open-world web Action MMORPG rendered via a real-time 3D-to-ASCII WebGL2/GLSL shader with planar water reflections, 3 classes, visual equipment, and 21 skills.",
+        "WebGL2/GLSLのリアルタイム3D-to-ASCIIシェーダー、平面水面反射、3クラス、装備システム、21スキルを備えたオープンワールドWebアクションMMORPG。"
+      ),
+      tech: ["React", "TypeScript", "Three.js", "WebGL2", "GLSL", "Vite"],
+      link: "https://mmorpg-ascii.vercel.app/",
+      github: "https://github.com/Tomi-012/MMORPG-ASCII",
+      image: "/img/mmorpg-ascii.png",
+      year: "2026",
+      isTeam: false
+    },
+    {
+      id: 22,
+      title: "Raiden · Percakapan 3D",
+      description: getDescription(
+        "AI Companion 3D lokal dengan avatar VRM interaktif, suara Jepang GPT-SoVITS (Shogun & Makoto), input mikrofon Faster-Whisper, lip-sync, dan memori SQLite.",
+        "Local 3D AI companion with an interactive VRM avatar, Japanese GPT-SoVITS voice synthesis (Shogun & Makoto), Faster-Whisper mic input, lip-sync, and SQLite memory.",
+        "インタラクティブなVRMアバター、GPT-SoVITS日本語音声合成（将軍＆眞）、Faster-Whisper音声入力、リップシンク、SQLite記憶機能を備えたローカル3D AIコンパニオン。"
+      ),
+      tech: ["Three.js", "three-vrm", "Python", "FastAPI", "GPT-SoVITS", "Faster-Whisper", "SQLite"],
+      link: "",
+      github: "https://github.com/Tomi-012/Raiden_Project_ai_3D",
+      image: "/img/raiden-ai-3d.png",
+      year: "2026",
+      isTeam: false
+    },
+    {
+      id: 23,
       title: "Traffic RNN",
       description: getDescription(
         "Aplikasi prediksi lalu lintas menggunakan Recurrent Neural Network (RNN) untuk analisis lalu lintas cerdas.",
@@ -421,7 +545,7 @@ const Projects: React.FC = () => {
       isTeam: true
     },
     {
-      id: 16,
+      id: 24,
       title: "SPK Calculator",
       description: getDescription(
         "Kalkulator Sistem Pendukung Keputusan multi-metode dengan log perhitungan detail.",
@@ -436,7 +560,7 @@ const Projects: React.FC = () => {
       isTeam: true
     },
     {
-      id: 17,
+      id: 25,
       title: "SawitMart",
       description: getDescription(
         "Aplikasi web yang dikembangkan menggunakan Angular dan Golang dengan SawitDB.",
@@ -451,7 +575,7 @@ const Projects: React.FC = () => {
       isTeam: false
     },
     {
-      id: 18,
+      id: 26,
       title: "Parfume Lux",
       description: getDescription(
         "Website toko online parfum dengan desain elegan dan fitur katalog produk yang lengkap.",
@@ -466,7 +590,7 @@ const Projects: React.FC = () => {
       isTeam: true
     },
     {
-      id: 19,
+      id: 27,
       title: "Website PT.Cipta Hospital",
       description: getDescription(
         "Saya membuat website ini untuk mempromosikan PT. Cipta Hospital, dalam hal layanan, dll. dan ini untuk menyelesaikan project tugas kuliah.",
@@ -480,23 +604,23 @@ const Projects: React.FC = () => {
       year: "2025",
       isTeam: false
     },
-        {
-            id: 20,
-            title: "Motion Tabs",
-            description: getDescription(
-                "Implementasi animasi menu navigasi interaktif menggunakan HTML, CSS, dan JavaScript murni.",
-                "Interactive navigation menu animation implementation using pure HTML, CSS, and JavaScript.",
-                "純粋なHTML、CSS、JavaScriptを使用したインタラクティブなナビゲーションメニューアニメーションの実装。"
-            ),
-            tech: ["HTML", "CSS", "JavaScript"],
-            link: "https://motion-tabs-nav.vercel.app",
-            github: 'https://github.com/Tomi-012/motion-tabs-nav',
-            image: "/img/Motion-tabs.png",
-            year: "2024",
-            isTeam: false
-        },
     {
-      id: 21,
+      id: 28,
+      title: "Motion Tabs",
+      description: getDescription(
+        "Implementasi animasi menu navigasi interaktif menggunakan HTML, CSS, dan JavaScript murni.",
+        "Interactive navigation menu animation implementation using pure HTML, CSS, and JavaScript.",
+        "純粋なHTML、CSS、JavaScriptを使用したインタラクティブなナビゲーションメニューアニメーションの実装。"
+      ),
+      tech: ["HTML", "CSS", "JavaScript"],
+      link: "https://motion-tabs-nav.vercel.app",
+      github: 'https://github.com/Tomi-012/motion-tabs-nav',
+      image: "/img/Motion-tabs.png",
+      year: "2024",
+      isTeam: false
+    },
+    {
+      id: 29,
       title: "Login Register",
       description: getDescription(
         "Implementasi antarmuka Login & Register yang responsif.",
