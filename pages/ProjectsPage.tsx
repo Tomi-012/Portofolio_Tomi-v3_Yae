@@ -462,7 +462,7 @@ const ProjectsPage: React.FC = () => {
                 "MikroTik PPPoE、Midtrans Snap決済、WhatsApp通知、顧客ポータル、公開プランカタログを統合したプリペイドISP課金・運用プラットフォーム。"
             ),
             tech: ["PHP", "Tailwind CSS", "JavaScript", "MySQL", "MikroTik API", "Midtrans"],
-            link: "https://prabayar.fzn.co.id",
+            link: "",
             github: "https://github.com/Tomi-012/Website-Prabayar-Fauzan-Net",
             image: "/img/fauzan-net-prabayar.png",
             year: "2026",
