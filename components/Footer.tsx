@@ -1,6 +1,9 @@
 import React from 'react';
-import { Github, Linkedin, Mail, Twitter, Instagram, Facebook, MessageCircle } from 'lucide-react';
+import { Mail, MessageCircle } from 'lucide-react';
+import { Github, Linkedin, Twitter, Instagram, Facebook } from './BrandIcons';
 import { useLanguage } from '../contexts/LanguageContext';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 const Footer: React.FC = () => {
   const { t } = useLanguage();
@@ -32,7 +35,7 @@ const Footer: React.FC = () => {
         ))}
       </div>
       <p className="mb-1 sm:mb-2 px-4">{t('footer.made')}</p>
-      <p>&copy; {new Date().getFullYear()} {t('footer.copyright')}</p>
+      <p>&copy; {CURRENT_YEAR} {t('footer.copyright')}</p>
     </footer>
   );
 };

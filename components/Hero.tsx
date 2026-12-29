@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Download, Github, Linkedin, Mail, Instagram, Facebook, HandHeart, X, QrCode } from 'lucide-react';
+import { ArrowRight, Download, Mail, HandHeart, X, QrCode } from 'lucide-react';
+import { Github, Linkedin, Instagram, Facebook } from './BrandIcons';
 import { useLanguage } from '../contexts/LanguageContext';
 
 // --- Komponen Typewriter Internal ---
@@ -12,39 +13,31 @@ const Typewriter: React.FC<{
   showCursor?: boolean;
   keepCursor?: boolean; 
 }> = ({ text, delay = 0, speed = 50, className = "", showCursor = true, keepCursor = false }) => {
-  const [displayedText, setDisplayedText] = useState('');
-  const [started, setStarted] = useState(false);
-  const [isDone, setIsDone] = useState(false);
+  const [state, setState] = useState({ source: text, count: 0 });
+  const count = state.source === text ? state.count : 0;
+  const displayedText = text.slice(0, count);
+  const isDone = count >= text.length;
 
   useEffect(() => {
-    setDisplayedText('');
-    setStarted(false);
-    setIsDone(false);
-  }, [text]);
-
-  useEffect(() => {
+    let interval: ReturnType<typeof setInterval> | undefined;
     const startTimeout = setTimeout(() => {
-      setStarted(true);
-    }, delay);
-    return () => clearTimeout(startTimeout);
-  }, [delay, text]);
-
-  useEffect(() => {
-    if (!started) return;
-
-    let currentIndex = 0;
-    const interval = setInterval(() => {
-      if (currentIndex < text.length) {
-        setDisplayedText(text.substring(0, currentIndex + 1));
+      let currentIndex = 0;
+      interval = setInterval(() => {
         currentIndex++;
-      } else {
-        setIsDone(true);
-        clearInterval(interval);
-      }
-    }, speed);
+        if (currentIndex <= text.length) {
+          setState({ source: text, count: currentIndex });
+        }
+        if (currentIndex >= text.length && interval) {
+          clearInterval(interval);
+        }
+      }, speed);
+    }, delay);
 
-    return () => clearInterval(interval);
-  }, [started, text, speed]);
+    return () => {
+      clearTimeout(startTimeout);
+      if (interval) clearInterval(interval);
+    };
+  }, [delay, text, speed]);
 
   return (
     <span className={className}>

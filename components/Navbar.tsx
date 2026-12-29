@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, Terminal, Sparkles, Globe, Code, Cpu, Command, Hash, Laptop } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../contexts/LanguageContext';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 
 // --- Yae Miko Chibi Component ---
 const YaeMikoChibi: React.FC<{ isFixing: boolean }> = ({ isFixing }) => {

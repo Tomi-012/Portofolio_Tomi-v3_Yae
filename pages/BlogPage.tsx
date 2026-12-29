@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Heart, MessageCircle, Clock, Loader2, RefreshCw, BookOpen, Calendar, ArrowLeft, Search } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 interface DevToArticle {
   id: number;
@@ -118,7 +118,6 @@ const BlogCard: React.FC<{ article: DevToArticle }> = ({ article }) => {
 const BlogPage: React.FC = () => {
   const { t } = useLanguage();
   const [articles, setArticles] = useState<DevToArticle[]>([]);
-  const [filteredArticles, setFilteredArticles] = useState<DevToArticle[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -133,7 +132,6 @@ const BlogPage: React.FC = () => {
       if (!response.ok) throw new Error('Failed to fetch articles');
       const data = await response.json();
       setArticles(data);
-      setFilteredArticles(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
     } finally {
@@ -145,7 +143,7 @@ const BlogPage: React.FC = () => {
     fetchArticles();
   }, []);
 
-  useEffect(() => {
+  const filteredArticles = useMemo(() => {
     let result = articles;
 
     if (searchQuery) {
@@ -160,8 +158,7 @@ const BlogPage: React.FC = () => {
       result = result.filter((article) => article.tag_list.includes(selectedTag));
     }
 
-    setFilteredArticles(result);
-    setVisibleCount(12);
+    return result;
   }, [searchQuery, selectedTag, articles]);
 
   const allTags = [...new Set(articles.flatMap((article) => article.tag_list))].slice(0, 15);
@@ -210,7 +207,10 @@ const BlogPage: React.FC = () => {
               type="text"
               placeholder={t('blog.searchPlaceholder')}
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setVisibleCount(12);
+              }}
               className="w-full bg-dark-800 border border-white/10 rounded-lg pl-10 sm:pl-12 pr-4 py-2.5 sm:py-3 text-white text-sm sm:text-base placeholder-gray-500 focus:border-accent-cyan outline-none transition-colors"
             />
           </div>
@@ -218,7 +218,10 @@ const BlogPage: React.FC = () => {
           {/* Tags */}
           <div className="flex flex-wrap gap-1.5 sm:gap-2">
             <button
-              onClick={() => setSelectedTag(null)}
+              onClick={() => {
+                setSelectedTag(null);
+                setVisibleCount(12);
+              }}
               className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-mono transition-all ${
                 selectedTag === null
                   ? 'bg-accent-cyan text-black'
@@ -230,7 +233,10 @@ const BlogPage: React.FC = () => {
             {allTags.map((tag) => (
               <button
                 key={tag}
-                onClick={() => setSelectedTag(tag === selectedTag ? null : tag)}
+                onClick={() => {
+                  setSelectedTag(tag === selectedTag ? null : tag);
+                  setVisibleCount(12);
+                }}
                 className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-mono transition-all ${
                   selectedTag === tag
                     ? 'bg-accent-cyan text-black'

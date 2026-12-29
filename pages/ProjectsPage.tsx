@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Folder, X, Calendar, User, ArrowLeft, Search, Layers } from 'lucide-react';
+import { ExternalLink, Folder, X, Calendar, User, ArrowLeft, Search, Layers } from 'lucide-react';
+import { Github } from '../components/BrandIcons';
 import { Project } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const itemVariants = {
     hidden: { opacity: 0, y: 30 },

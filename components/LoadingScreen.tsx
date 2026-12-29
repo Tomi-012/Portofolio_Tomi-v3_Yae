@@ -40,7 +40,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
   const [textIndex, setTextIndex] = useState(0);
   const [terminalLines, setTerminalLines] = useState<string[]>([]);
-  const [isExiting, setIsExiting] = useState(false);
+  const isExiting = progress === 100;
 
   const randomHex = (length = 6) => Math.random().toString(16).slice(2, 2 + length).toUpperCase();
 
@@ -88,7 +88,6 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
 
   useEffect(() => {
     if (progress === 100) {
-      setIsExiting(true);
       const exitTimer = setTimeout(() => {
         onComplete();
       }, 600);

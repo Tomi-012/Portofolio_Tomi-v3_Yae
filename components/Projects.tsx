@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Folder, PlusCircle, X, Calendar, User } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ExternalLink, Folder, PlusCircle, X, Calendar, User } from 'lucide-react';
+import { Github } from './BrandIcons';
+import { Link } from 'react-router';
 import { Project } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
 
