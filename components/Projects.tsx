@@ -516,7 +516,7 @@ const Projects: React.FC = () => {
     },
     {
       id: 22,
-      title: "Raiden · Percakapan 3D",
+      title: "Raiden 3D AI Companion",
       description: getDescription(
         "AI Companion 3D lokal dengan avatar VRM interaktif, suara Jepang GPT-SoVITS (Shogun & Makoto), input mikrofon Faster-Whisper, lip-sync, dan memori SQLite.",
         "Local 3D AI companion with an interactive VRM avatar, Japanese GPT-SoVITS voice synthesis (Shogun & Makoto), Faster-Whisper mic input, lip-sync, and SQLite memory.",
